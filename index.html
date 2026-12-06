@@ -29,7 +29,7 @@ h2{font-size:15px;font-weight:600;color:var(--mu);margin:0 0 10px}
 .b{font:inherit;font-weight:500;background:var(--ac);color:var(--on);border:0;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer}
 .b.o{background:var(--cd);color:var(--tx);border:1px solid var(--mu)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-input{width:100%;font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--mu);border-radius:12px;padding:12px 16px;min-height:48px;flex:1;min-width:0}
+input,select{width:100%;font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--mu);border-radius:12px;padding:12px 16px;min-height:48px;flex:1;min-width:0}
 label{display:block;font-size:15px;font-weight:600;color:var(--mu);margin-bottom:10px}
 .r{display:flex;gap:12px;flex-wrap:wrap}
 .n{font-size:14px;color:var(--mu);margin:10px 0 0}
@@ -85,13 +85,13 @@ const SUPABASE_URL='https://cagvbflbldxadgvaqmop.supabase.co',SUPABASE_KEY='sb_p
 const SB=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let TK;try{TK=localStorage.getItem('suzies_tk');if(!TK){TK=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('suzies_tk',TK)}}catch(e){}
 TK=TK||crypto.randomUUID()+crypto.randomUUID();
-let BUSY=new Set(),MY=[],ALL=[],ADM=false;
-const S={v:'book',nm:'',ph:'',sv:null,d:null,t:null,em:'',pw:'',e:'',m:'',cx:null,f:null,sx:0,busy:0};
+let BUSY=new Set(),MY=[],ALL=[],BL=[],ADM=false;
+const S={v:'book',nm:'',ph:'',sv:null,d:null,t:null,em:'',pw:'',e:'',m:'',cx:null,f:null,sx:0,busy:0,bd:'',bf:10,bt:18,bn:'',be:''};
 const taken=(k,t)=>BUSY.has(k+'|'+t);
 const nz=b=>({id:b.id,n:b.name,p:b.phone,s:b.service,d:b.d,t:String(b.t).slice(0,5)});
 async function loadBusy(){const r=await SB.rpc('busy_slots');BUSY=new Set((r.data||[]).map(x=>x.slot_date+'|'+String(x.slot_time).slice(0,5)))}
 async function loadMy(){const r=await SB.rpc('my_bookings',{p_token:TK});MY=(r.data||[]).map(nz)}
-async function loadAll(){const r=await SB.from('bookings').select('*').order('d').order('t');ALL=(r.data||[]).map(nz)}
+async function loadAll(){const [r,k]=await Promise.all([SB.from('bookings').select('*').order('d').order('t'),SB.from('blocks').select('*').gte('d',key(new Date())).order('d').order('t_from')]);ALL=(r.data||[]).map(nz);BL=(k.data||[]).map(b=>({id:b.id,d:b.d,f:String(b.t_from).slice(0,5),t:String(b.t_to).slice(0,5),n:b.note}))}
 async function chk(){const r=await SB.auth.getSession();ADM=false;if(r.data.session){const a=await SB.rpc('is_admin');ADM=a.data===true}}
 const fld=(id,lb,k,ph,ty)=>'<div><label for="'+id+'">'+lb+'</label><input id="'+id+'" type="'+ty+'" '+(ph?'placeholder="'+ph+'" ':'')+'data-in="'+k+'" value="'+E(S[k])+'"></div>';
 const fnm=()=>fld('nm','სახელი','nm','','text');
@@ -102,16 +102,19 @@ const cxb=id=>S.cx===String(id)?'<button class="b o" data-a="cxy" data-v="'+E(id
 const ai=(b,past)=>{const s=svc(b.s);return '<div class="k"><div><div class="t">'+E(b.n)+'</div><div class="mu" style="margin:0"><a href="tel:+'+E(b.p)+'">'+E(pretty(b.p))+'</a><br>'+E(full(b.d))+' '+E(b.t)+'<br>'+E(s[1])+' '+s[2]+' ₾</div></div><div class="r2">'+(past?'<span class="p pp">დასრულებულია</span>':cxb(b.id))+'</div></div>'};
 const alist=()=>{const now=new Date(),mo=new Date(now.getTime()-30*864e5),up=ALL.filter(b=>when(b.d,b.t)>now),ps=ALL.filter(b=>{const w=when(b.d,b.t);return w<=now&&w>=mo}).reverse();return '<h3>მომავალი ჯავშნები</h3>'+(up.length?up.map(b=>ai(b,0)).join(''):'<p class="mu">ჯავშნები ჯერ არ არის.</p>')+'<h3>წარსული ჯავშნები (ბოლო 30 დღე)</h3>'+(ps.length?ps.map(b=>ai(b,1)).join(''):'<p class="mu">ბოლო 30 დღეში ჯავშნები არ არის.</p>')};
 const alogin=()=>'<section class="w"><h1>ადმინისტრატორი</h1><div class="card" style="max-width:480px;display:flex;flex-direction:column;margin-bottom:32px">'+fld('em','ელფოსტა','em','','email')+fld('pw','პაროლი','pw','','password')+'<div><button class="b" data-a="alogin">შესვლა</button></div>'+err()+'</div></section>';
+const hopts=v=>HRS.map(h=>'<option value="'+h+'"'+(+v===h?' selected':'')+'>'+pad(h)+':00</option>').join('');
+const blockForm=()=>'<h3>დროის დაბლოკვა</h3><p class="mu">აირჩიეთ დღე და საათები, როცა არ მუშაობთ. 10:00–18:00 ნიშნავს მთელ დღეს.</p><div class="card" style="max-width:560px;display:flex;flex-direction:column;margin-bottom:12px">'+fld('bd','თარიღი','bd','','date')+'<div class="r"><div style="flex:1;min-width:130px"><label for="bf">დაწყება</label><select id="bf" data-in="bf">'+hopts(S.bf)+'</select></div><div style="flex:1;min-width:130px"><label for="bt">დასრულება (ჩათვლით)</label><select id="bt" data-in="bt">'+hopts(S.bt)+'</select></div></div>'+fld('bn','შენიშვნა (არასავალდებულო)','bn','','text')+'<div><button class="b" data-a="badd">დაბლოკვა</button></div>'+(S.be?'<p class="e" role="alert">'+E(S.be)+'</p>':'')+'</div>';
+const blockList=()=>'<h3>დაბლოკილი დრო</h3>'+(BL.length?BL.map(b=>'<div class="k"><div><div class="t">'+E(full(b.d))+'</div><div class="mu" style="margin:0">'+(b.f==='10:00'&&b.t==='18:00'?'მთელი დღე':E(b.f+'–'+b.t))+(b.n?'<br>'+E(b.n):'')+'</div></div><div class="r2"><button class="b o" data-a="bdel" data-v="'+E(b.id)+'">მოხსნა</button></div></div>').join(''):'<p class="mu">დაბლოკილი დრო არ არის.</p>');
 function book(adm){
  const ds=days(),ready=S.sv&&S.d&&S.t;
  let h='<section class="w">'+(adm?'<h1>ახალი ჯავშანი</h1>'+(S.m?'<p class="ok" role="status">'+E(S.m)+'</p>':'')+'<p class="mu">ადმინისტრატორის რეჟიმი: ჩაწერეთ კლიენტი ხელით.</p>':'<h1>დაჯავშნეთ ვიზიტი ერთ წუთში</h1><p class="mu">აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.</p>')+'<div class="card">';
  h+='<div><h2>1. მომსახურება</h2><div class="g sg">'+SV.map(s=>chip('sv',s[0],s[1],s[2]+' ₾',S.sv===s[0])).join('')+'</div></div>';
  h+='<div><h2>2. ოსტატი</h2><div class="g"><div class="c" style="border:2px solid var(--ac);background:var(--ti);cursor:default"><b>'+MASTER+'</b><small>მანიკურის ოსტატი</small></div></div></div>';
- h+='<div class="full"><h2>3. თარიღი</h2><div class="sw"><button class="ar" data-a="sl" data-v="-1" aria-label="უკან">‹</button><div class="g sc" id="sc">'+ds.map(k=>{const d=parse(k);return chip('d',k,WD[d.getDay()].slice(0,3),d.getDate()+' '+MO[d.getMonth()].slice(0,3),S.d===k,HRS.every(x=>past(k,pad(x)+':00')))}).join('')+'</div><button class="ar" data-a="sl" data-v="1" aria-label="წინ">›</button></div></div>';
+ h+='<div class="full"><h2>3. თარიღი</h2><div class="sw"><button class="ar" data-a="sl" data-v="-1" aria-label="უკან">‹</button><div class="g sc" id="sc">'+ds.map(k=>{const d=parse(k);return chip('d',k,WD[d.getDay()].slice(0,3),d.getDate()+' '+MO[d.getMonth()].slice(0,3),S.d===k,HRS.every(x=>past(k,pad(x)+':00')||taken(k,pad(x)+':00')))}).join('')+'</div><button class="ar" data-a="sl" data-v="1" aria-label="წინ">›</button></div></div>';
  h+='<div class="full"><h2>4. დრო</h2>'+(S.d?'<div class="g tm">'+HRS.map(x=>{const t=pad(x)+':00',tk=taken(S.d,t);return chip('t',t,t,tk?'დაკავებულია':'',S.t===t,tk||past(S.d,t))}).join('')+'</div>':'<p class="n" style="margin:0">ჯერ აირჩიეთ თარიღი.</p>')+'</div>';
  h+='<div class="full cf"><h2>5. დადასტურება</h2><p style="margin:0 0 16px">'+(ready?'<b>'+E(svc(S.sv)[1])+'</b>, '+E(full(S.d))+', '+S.t+'<br>'+MASTER+', '+svc(S.sv)[2]+' ₾':'აირჩიეთ მომსახურება, თარიღი და დრო.')+'</p>';
  h+=adm?admf():cf();
- return h+'</div></div>'+(adm?alist():'')+'</section>';
+ return h+'</div></div>'+(adm?blockForm()+blockList()+alist():'')+'</section>';
 }
 
 function mine(){
@@ -131,7 +134,7 @@ function render(){
 }
 async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
- if(S.busy)return;S.busy=1;S.e='';
+ if(S.busy)return;S.busy=1;S.e='';S.be='';
  try{
  if(a==='sv')S.sv=v;
  else if(a==='d'){S.d=v;if(S.t&&(taken(v,S.t)||past(v,S.t)))S.t=null}
@@ -155,6 +158,18 @@ async function act(a,v){
   S.cx=null;S.m=r.error?'ვერ მოხერხდა, სცადეთ თავიდან.':'ჯავშანი გაუქმებულია.';await loadBusy();if(S.v==='adm')await loadAll();else await loadMy();
  }
  else if(a==='again'){S.sv=v;S.v='book';await loadBusy();scrollTo(0,0)}
+ else if(a==='badd'){
+  const f=+S.bf,t=+S.bt;
+  if(!S.bd)S.be='აირჩიეთ თარიღი.';
+  else if(S.bd<key(new Date()))S.be='წარსულ თარიღს ვერ დაბლოკავთ.';
+  else if(f>t)S.be='დასრულება არ შეიძლება დაწყებამდე ადრე იყოს.';
+  else{
+   const r=await SB.from('blocks').insert({d:S.bd,t_from:pad(f)+':00',t_to:pad(t)+':00',note:S.bn.trim()||null});
+   if(r.error)S.be='ვერ მოხერხდა, სცადეთ თავიდან.';
+   else{const n=ALL.filter(b=>b.d===S.bd&&+b.t.slice(0,2)>=f&&+b.t.slice(0,2)<=t).length;S.m='დრო დაიბლოკა.'+(n?' ყურადღება: ამ დროს უკვე არის ჯავშანი ('+n+').':'');S.bd=S.bn='';S.bf=10;S.bt=18;await loadAll();await loadBusy();scrollTo(0,0)}
+  }
+ }
+ else if(a==='bdel'){const r=await SB.from('blocks').delete().eq('id',v);S.m=r.error?'ვერ მოხერხდა, სცადეთ თავიდან.':'ბლოკი მოხსნილია.';await loadAll();await loadBusy();scrollTo(0,0)}
  else if(a==='alogin'){const r=await SB.auth.signInWithPassword({email:S.em.trim(),password:S.pw});if(r.error)S.e='შესვლა ვერ მოხერხდა.';else{S.pw='';await chk();if(ADM)await loadAll();else S.e='ამ ანგარიშს ადმინის უფლება არ აქვს.'}}
  else if(a==='aout'){await SB.auth.signOut();ADM=false;S.v='book'}
  }catch(e){S.e='ვერ მოხერხდა, სცადეთ თავიდან.'}
