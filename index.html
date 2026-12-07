@@ -73,6 +73,37 @@ a.b{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 a.b:hover{color:var(--on)}
 .dn{display:none}
 @media (min-width:640px){.dn{display:inline}}
+/* компактная типографика */
+body{font-size:15px;line-height:1.55}
+.w{max-width:960px}
+.lg{font-size:22px;min-height:40px}
+nav{gap:16px}
+.hd a.b{padding:6px 16px;min-height:40px;font-size:14px}
+h1{font:600 clamp(24px,3vw,30px)/1.3 'Noto Serif Georgian',serif;margin:20px 0 6px}
+.mu{font-size:15px;margin:0 0 18px}
+.card{border-radius:16px;padding:20px;gap:22px;max-width:780px}
+h2{font-size:16px;color:var(--tx);margin:0 0 8px}
+label{font-size:14px;margin-bottom:8px}
+.c{font-size:15px;padding:8px 14px;min-height:40px}
+.c[aria-pressed=true]{padding:7px 13px}
+.c small{font-size:12.5px}
+.sg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.tm{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.sc .c{min-width:70px;padding:6px 8px}
+.sc .c[aria-pressed=true]{padding:5px 7px}
+.ar{width:36px;height:36px;font-size:20px}
+.b{font-size:15px;padding:10px 20px;min-height:44px}
+.hd a.b{padding:6px 16px;min-height:40px;font-size:14px}
+input,select{min-height:44px;padding:10px 14px}
+textarea{padding:10px 14px}
+.t{font-size:17px}
+.n{font-size:13px}
+.p{font-size:12px}
+h3{font-size:22px;margin:24px 0 10px}
+.k{padding:16px}
+footer{font-size:13px}
+@media (min-width:900px){.card{display:flex;flex-direction:column;gap:22px;padding:24px}}
+@media (max-width:640px){.card{padding:16px;gap:20px}}
 </style>
 </head>
 <body>
