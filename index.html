@@ -278,7 +278,18 @@ function mine(){
  if(ps.length)h+='<h3>წარსული ჯავშნები</h3>'+ps.map(b=>item(b,0)).join('');
  return h+'<p><button class="b" data-a="go" data-v="book">დაჯავშნა</button></p></section>';
 }
+/* кнопка «Назад»: каждый экран и выбор в админке — отдельный шаг истории */
+const NAV=()=>({v:S.v,at:S.at,rs:S.rs,dd:S.dd,dsel:S.dsel});
+let HK=null;
+function sync(){const n=NAV(),k=JSON.stringify(n);if(HK===null){try{history.replaceState(n,'')}catch(e){}}else if(k!==HK){try{history.pushState(n,'')}catch(e){}}HK=k}
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
+ Object.assign(S,{v:n.v,at:n.at,rs:n.rs,dd:n.dd,dsel:n.dsel,cx:null,m:'',e:'',se:'',be:''});
+ try{await loadBusy();if(S.v==='mine')await loadMy();if(S.v==='adm'&&ADM)await loadAll()}catch(x){}
+ if(S.rs&&!ALL.some(b=>String(b.id)===S.rs))S.rs=null;
+ HK=JSON.stringify(NAV());render();scrollTo(0,0)});
 function render(){
+ sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
  const L=S.v==='adm'?'ka':LANG;useLang(L);document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie’s</button><nav>'+(S.v==='adm'?'':LS())+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
  if(L!=='ka')trDom(document.getElementById('app'),L);
