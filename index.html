@@ -96,7 +96,7 @@ const names=ids=>svcs(ids).map(s=>s[1]).join(', ');
 const sum=(ids,i)=>svcs(ids).reduce((a,s)=>a+(+s[i]||0),0);
 const need=()=>sum(S.sv,4)||60;
 const OPEN=600,CLOSE=1140;
-const starts=k=>{const n=need(),iv=BUSY.get(k)||[],c=new Set();for(let m=OPEN;m<CLOSE;m+=30)c.add(m);iv.forEach(x=>c.add(Math.ceil(x[1]/5)*5));return [...c].filter(m=>m>=OPEN&&m+n<=CLOSE&&!iv.some(x=>m<x[1]&&m+n>x[0])&&!past(k,hm(m))).sort((a,b)=>a-b)};
+const starts=k=>{const n=need(),iv=BUSY.get(k)||[],c=new Set();for(let m=OPEN;m<CLOSE;m+=30)c.add(m);return [...c].filter(m=>m>=OPEN&&m+n<=CLOSE&&!iv.some(x=>m<x[1]&&m+n>x[0])&&!past(k,hm(m))).sort((a,b)=>a-b)};
 const fits=(k,t)=>starts(k).includes(mins(t));
 const span=(t,n)=>t+'–'+hm(mins(t)+n);
 const nz=b=>({id:b.id,n:b.name,p:b.phone,s:b.services||[],m:b.minutes||60,d:b.d,t:String(b.t).slice(0,5)});
