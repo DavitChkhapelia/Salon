@@ -532,19 +532,18 @@ function switchTheme(btn){
  const t=DK()?'light':'dark',de=document.documentElement;
  const apply=()=>{de.setAttribute('data-theme',t);try{localStorage.setItem('suzies_theme',t)}catch(e){}render();const i=document.querySelector('.th svg');if(i&&!RM())i.classList.add('tspin')};
  if(!document.startViewTransition||RM()||!btn){apply();return}
+ if(window.TV){try{TV.skipTransition()}catch(e){}}
  const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
- if(window.TV){try{TV.skipTransition()}catch(e){}}
  de.style.setProperty('--vx',x+'px');de.style.setProperty('--vy',y+'px');de.style.setProperty('--vr',R+'px');
  de.dataset.vt=t;
- const vt=window.TV=document.startViewTransition(apply);
+ const vt=window.TV=document.startViewTransition(apply),an=[];
  vt.ready.then(()=>{
   const full='circle('+R+'px at '+x+'px '+y+'px)',zero='circle(0px at '+x+'px '+y+'px)';
-  const o={duration:850,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
-  if(t==='light')de.animate({clipPath:[zero,full]},Object.assign({pseudoElement:'::view-transition-new(root)'},o));
-  else de.animate({clipPath:[full,zero]},Object.assign({pseudoElement:'::view-transition-old(root)'},o));
+  const o={duration:850,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'};
+  an.push(t==='light'?de.animate({clipPath:[zero,full]},Object.assign({pseudoElement:'::view-transition-new(root)'},o)):de.animate({clipPath:[full,zero]},Object.assign({pseudoElement:'::view-transition-old(root)'},o)));
  }).catch(()=>{});
- vt.finished.finally(()=>{if(window.TV===vt){delete de.dataset.vt;window.TV=null}});
+ vt.finished.finally(()=>{an.forEach(a=>{try{a.cancel()}catch(e){}});if(window.TV===vt){delete de.dataset.vt;window.TV=null}});
 }
 async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
