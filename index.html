@@ -357,12 +357,16 @@ const TG_BOT='David_Jrbot';
 let TGL=false;
 const TGON=()=>TG_BOT!=='YOUR_BOT_USERNAME';
 async function loadTg(){if(!TGON())return;try{const r=await SB.rpc('tg_linked',{p_token:TK});TGL=r.data===true}catch(e){}}
-async function tgStart(){
- const w=window.open('','_blank');
- let r;try{r=await SB.rpc('tg_link_start',{p_token:TK,p_lang:LANG})}catch(e){r={error:e}}
- if(r.error||!r.data){if(w)w.close();S.m=FAIL;render();return}
- const url='https://t.me/'+TG_BOT+'?start='+r.data;
- if(w)w.location.href=url;else location.href=url;
+let TGC=null,TGCT=0,TGP=false;
+async function tgPrep(){
+ if(!TGON()||TGL||TGP)return;
+ if(TGC&&Date.now()-TGCT<20*60000)return;
+ TGP=true;
+ try{const r=await SB.rpc('tg_link_start',{p_token:TK,p_lang:LANG});if(r.data){TGC=r.data;TGCT=Date.now()}}catch(e){}
+ TGP=false;
+ if(S.v==='mine')render();
+}
+function tgPoll(){
  let n=0;const iv=setInterval(async()=>{n++;await loadTg();if(TGL){clearInterval(iv);await loadMy();render()}else if(n>60)clearInterval(iv)},3000);
 }
 async function loadAll(){const nr=await SB.from('clients').select('phone,note');NT={};(nr.data||[]).forEach(x=>{NT[x.phone]=x.note});const [r,k]=await Promise.all([SB.from('bookings').select('*').order('d').order('t'),SB.from('blocks').select('*').gte('d',key(new Date())).order('d').order('t_from')]);ALL=(r.data||[]).map(nz);BL=(k.data||[]).map(b=>({id:b.id,d:b.d,f:String(b.t_from).slice(0,5),t:String(b.t_to).slice(0,5),n:b.note}))}
@@ -513,7 +517,13 @@ function book(adm){
 }
 
 const TGI=ICO('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>');
-const tgBox=()=>!TGON()?'<p class="mu">ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.</p>':TGL?'<p class="ok" role="status" style="margin-bottom:16px"><span class="okc">'+SCK+'</span>Telegram-ის შეტყობინებები ჩართულია</p>':'<div class="tgb"><p class="mu">მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 1 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.</p><button class="b" data-a="tg">'+TGI+'<span>შეტყობინებები Telegram-ში</span></button></div>';
+const tgBox=()=>{
+ if(!TGON())return '<p class="mu">ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.</p>';
+ if(TGL)return '<p class="ok" role="status" style="margin-bottom:16px"><span class="okc">'+SCK+'</span>Telegram-ის შეტყობინებები ჩართულია</p>';
+ tgPrep();
+ const bt=TGC?'<a class="b" data-a="tgp" href="https://t.me/'+TG_BOT+'?start='+TGC+'" target="_blank" rel="noopener">'+TGI+'<span>შეტყობინებები Telegram-ში</span></a>':'<button class="b" disabled>'+TGI+'<span>შეტყობინებები Telegram-ში</span></button>';
+ return '<div class="tgb"><p class="mu">მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 1 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.</p>'+bt+'</div>';
+};
 function mine(){
  const now=new Date(),up=MY.filter(b=>when(b.d,b.t)>now),ps=MY.filter(b=>when(b.d,b.t)<=now).reverse();
  const item=(b,u)=>{return '<div class="k"><div><div class="t">'+E(names(b.s))+'</div><div class="mu" style="margin:0">'+E(full(b.d))+', '+E(span(b.t,b.m))+'<br>'+MASTER+', '+sum(b.s,2)+' ₾</div></div><div class="r2"><span class="p'+(u?'':' pp')+'">'+(u?'დადასტურებულია':'დასრულებულია')+'</span>'+(u?cxb(b.id):'<button class="b o" data-a="again" data-v="'+E(b.s.join(','))+'">ხელახლა დაჯავშნა</button>')+'</div></div>'};
@@ -575,9 +585,9 @@ async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
  if(a==='theme'){switchTheme(document.querySelector('[data-a=theme]'));return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
- if(a==='tg'){tgStart();return}
+ if(a==='tgp'){tgPoll();return}
  if(a==='lmenu'){S.lm=!S.lm;render();return}
- if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
+ if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';TGC=null;try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
  try{
  if(a==='sv'){S.sv=S.sv.includes(v)?S.sv.filter(x=>x!==v):[...S.sv,v];if(S.t&&!fits(S.d,S.t))S.t=null}
