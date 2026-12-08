@@ -199,6 +199,34 @@ h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;backgro
 @keyframes wbo{to{opacity:0;transform:translateX(36px)}}
 @keyframes wtx{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
+
+/* ---- v2: header, language menu, service cards ---- */
+.hd{padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}
+.hd.w{max-width:none}
+.hd nav{margin-left:auto;gap:6px 18px;justify-content:flex-end}
+.lgm{position:relative;display:inline-flex}
+.lcur{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;min-height:40px;font-weight:600;font-size:14px}
+.lcur:hover{border-color:var(--ac);color:var(--ac)}
+.lcur[aria-expanded=true]{border-color:var(--ac);color:var(--ac)}
+.lgp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:150px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgba(43,35,38,.14)}
+.lgp .l{display:flex;align-items:center;gap:10px;text-decoration:none;text-align:left;color:var(--tx);padding:8px 12px;min-height:40px;border-radius:10px;font-weight:400;width:100%}
+.lgp .l b{display:inline-block;min-width:24px;color:var(--ac);font-weight:600}
+.lgp .l:hover,.lgp .l:focus-visible{background:var(--ti);color:var(--tx)}
+@media (min-width:900px){.hd{padding-top:14px;padding-bottom:12px}}
+@media (max-width:640px){.hd nav{margin-left:0;justify-content:flex-start}}
+.sg{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.sg .scd{min-height:0;height:100%;padding:16px 16px 14px;gap:4px;border-radius:16px;align-items:stretch;text-align:left}
+.sg .scd[aria-pressed=true]{padding:15px 15px 13px}
+.scd .si{width:44px;height:44px;margin-bottom:8px;flex:none}
+.scd .si svg{width:22px;height:22px}
+.scd b{font:600 16px/1.35 'Noto Serif Georgian',serif;overflow-wrap:anywhere;hyphens:auto;padding-right:6px}
+.scd .sf{margin-top:auto;padding-top:12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid var(--bd)}
+.scd b{margin-bottom:12px}
+.scd small{font-size:13px;color:var(--mu)}
+.scd .sp{margin:0;font-size:16px;white-space:nowrap}
+.scd .ck{top:14px;right:14px}
+.sg .scd{display:flex;flex-direction:column}
+@media (max-width:640px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sg .scd{padding:14px 12px 12px}.scd b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -254,7 +282,10 @@ const SUN=ICO('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1
 const TS=()=>'<button class="l lb th" data-a="theme" aria-label="თემის შეცვლა" title="თემის შეცვლა">'+(DK()?SUN:MOON)+'</button>';
 function paintTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=DK()?'#1C1618':'#8E3B5A'}
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>render())}catch(e){}
-const LS=()=>'<span class="lgs" role="group" aria-label="Language">'+[['ka','KA'],['en','EN'],['ru','RU']].map(x=>'<button class="l lb" data-a="lang" data-v="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'">'+x[1]+'</button>').join('')+'</span>';
+const LN={ka:'ქართული',en:'English',ru:'Русский'};
+const GLB='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>';
+const CHV='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const LS=()=>'<span class="lgm"><button class="l lb lcur" data-a="lmenu" aria-haspopup="true" aria-expanded="'+!!S.lm+'" aria-label="Language" title="'+LN[LANG]+'">'+GLB+'<span>'+LANG.toUpperCase()+'</span>'+CHV+'</button>'+(S.lm?'<span class="lgp" role="menu">'+['ka','en','ru'].filter(x=>x!==LANG).map(x=>'<button class="l lb" role="menuitem" data-a="lang" data-v="'+x+'" lang="'+x+'"><b>'+x.toUpperCase()+'</b>'+LN[x]+'</button>').join('')+'</span>':'')+'</span>';
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
@@ -350,10 +381,62 @@ const stv=()=>{
  const mr=[];for(let i=5;i>=0;i--){const m0=new Date(now.getFullYear(),now.getMonth()-i,1),m1=new Date(m0.getFullYear(),m0.getMonth()+1,1);mr.push([MO[m0.getMonth()].slice(0,3),rub(done.filter(b=>b.w>=m0&&b.w<m1))])}
  const mx=Math.max(1,...mr.map(r=>r[1])),mh='<div style="display:flex;gap:8px;align-items:flex-end;height:160px">'+mr.map(r=>'<div style="flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div class="n" style="margin:0 0 4px">'+r[1]+'</div><div style="background:var(--ac);border-radius:6px 6px 0 0;height:'+Math.round(r[1]/mx*100)+'px;min-height:2px"></div><div class="n" style="margin:4px 0 0">'+r[0]+'</div></div>').join('')+'</div>';
  return '<section class="w"><h1>სტატისტიკა</h1><div class="g" style="margin-bottom:16px">'+[['m','ეს თვე'],['p','წინა თვე'],['d','30 დღე'],['a','ყველა დრო']].map(x=>chip('sp',x[0],x[1],'',S.sp===x[0])).join('')+'</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:8px">'+kpi('ვიზიტები',inp.length)+kpi('შემოსავალი',rev+' ₾')+kpi('საშუალო ჩეკი',(inp.length?Math.round(rev/inp.length):0)+' ₾')+kpi('ახალი კლიენტები',newc)+kpi('განმეორებითი კლიენტები',rep)+kpi('დაგეგმილი ჯავშნები',upc.length)+'</div>'+(inp.length?'<h3>პოპულარული მომსახურებები</h3>'+sbars(ts)+'<h3>კვირის დღეები</h3>'+sbars(wr)+'<h3>საუკეთესო კლიენტები</h3>'+sbars(tc):'<p class="mu">ამ პერიოდში მონაცემები არ არის.</p>')+'<h3>ბოლო 6 თვის შემოსავალი (₾)</h3><div class="card" style="display:block;padding:16px">'+mh+'</div><p class="n">ანგარიში ეფუძნება ჯავშნებს, რომელთა დრო უკვე გავიდა. გაუქმებული ჯავშნები არ ინახება. შემოსავალი გამოითვლება მომსახურების მიმდინარე ფასებით.</p></section>'};
-const SIC={manicure:'<path d="M9 2h6v4H9zM8 6h8v3l1 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l1-2z"/>',pedicure:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',gel:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',ext:'<path d="M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 6 3-6M12 21V9"/>'};
-const SICD='<path d="M12 21s-7-4.6-9.2-9.1A5.2 5.2 0 0 1 12 6.6a5.2 5.2 0 0 1 9.2 5.3C19 16.4 12 21 12 21z"/>';
+const IP={
+ bottle:'<path d="M9 2h6v4H9zM8 6h8v3l1 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l1-2z"/>',
+ foot:'<path d="M9.5 21c-2 0-3-1.6-3-3.6 0-1.8 1-3 1-5.4 0-2.7-1.2-4-1.2-6C6.3 4.3 8 3 10 3c2.3 0 3.6 1.8 3.6 4.4 0 2.4-.9 3.7-.9 5.8 0 1.2 1.3 2.2 1.3 4.2 0 2.1-1.9 3.6-4.5 3.6z"/><circle cx="16.5" cy="5" r="1"/><circle cx="19" cy="8" r="1"/><circle cx="19.8" cy="12" r="1"/>',
+ sparkle:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
+ gem:'<path d="M6 3h12l3 6-9 12L3 9zM3 9h18M9 3l3 6 3-6M12 21V9"/>',
+ brow:'<path d="M3 14c2-5 8-8 18-5"/><path d="M5 18c3-2 8-3 14-2"/>',
+ lash:'<path d="M3 15c3 4 6 5 9 5s6-1 9-5"/><path d="M4 12l-2-2M8 14l-1.5-3M12 14.5V11M16 14l1.5-3M20 12l2-2"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+ brush:'<path d="M18.4 2.6L14 7l-1.6-1.6a2 2 0 0 0-2.8 0L8 7l9 9 1.6-1.6a2 2 0 0 0 0-2.8L17 10l4.4-4.4a2.1 2.1 0 1 0-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5l-10-2.5"/>',
+ comb:'<path d="M3 5h18v5H3z"/><path d="M5 10v9M8.5 10v9M12 10v9M15.5 10v9M19 10v9"/>',
+ stones:'<ellipse cx="12" cy="6" rx="5" ry="2.6"/><ellipse cx="12" cy="12" rx="7" ry="3"/><ellipse cx="12" cy="18.5" rx="9" ry="3"/>',
+ face:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="3"/>',
+ feather:'<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8L2 22M17.5 15H9"/>',
+ lipstick:'<path d="M7 22h10v-5H7zM8.5 17v-5h7v5"/><path d="M10 12V6l5-3v9"/>',
+ syringe:'<path d="M18 2l4 4M17 7l3-3M19 9L8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ lotus:'<path d="M12 4c-2.6 2.6-2.6 7.4 0 11 2.6-3.6 2.6-8.4 0-11z"/><path d="M4 9c4.2-.2 7 2.4 8 6M20 9c-4.2-.2-7 2.4-8 6"/><path d="M3 19c5 2.4 13 2.4 18 0"/>',
+ undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ flower:'<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10.5 7 10.5 4.5 12 3c1.5 1.5 1.5 4 0 6.5zM12 14.5c1.5 2.5 1.5 5 0 6.5-1.5-1.5-1.5-4 0-6.5zM9.5 12C7 10.5 4.5 10.5 3 12c1.5 1.5 4 1.5 6.5 0zM14.5 12c2.5 1.5 5 1.5 6.5 0-1.5-1.5-4-1.5-6.5 0z"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'
+};
+const SIC={manicure:IP.bottle,pedicure:IP.foot,gel:IP.sparkle,ext:IP.gem};
+/* first matching rule wins; the text checked is the Georgian + English + Russian name together */
+const IR=[
+ [/ეპილ|ვაქს|შუგარ|epilat|\bwax|sugar|депил|эпил|шугар|воск/,'feather'],
+ [/პედიკ|pedic|педик/,'foot'],
+ [/მანიკ|manic|маник/,'bottle'],
+ [/მოხსნ|removal|remov|снят|удален/,'undo'],
+ [/აწყობ|აშენ|ნაზარდ|გაძლიერ|extens|acryl|акрил|наращ|укреп|strength/,'gem'],
+ [/გელ|შელაკ|ლაქ|\bgel|shellac|polish|гель|гел|шеллак|лак|покрыт|coating/,'sparkle'],
+ [/დიზაინ|design|дизайн/,'star'],
+ [/ფრჩხილ|\bnail|ногот|ногт|cuticle|кутикул|კუტიკ/,'bottle'],
+ [/წარბ|brow|бров/,'brow'],
+ [/წამწამ|lash|ресниц/,'lash'],
+ [/ბოტოქს|ფილერ|ინექც|ტუჩ|botox|filler|inject|\blip|ботокс|филлер|инъекц|губ/,'syringe'],
+ [/ლაზერ|laser|лазер/,'bolt'],
+ [/მაკიაჟ|make-?up|макияж/,'lipstick'],
+ [/შეღებ|ღებვ|ტონირ|ბალაიაჟ|ომბრე|მელირ|colou?r|tint|balay|ombre|окраш|окраск|тониров|мелир|блонд|мелиров/,'brush'],
+ [/შეჭრ|შეკრეჭ|\bcut|trim|haircut|стриж/,'scissors'],
+ [/ვარცხნ|კულ|კერატ|თმ|\bhair|style|styling|curl|keratin|причес|прическ|укладк|кератин|волос/,'comb'],
+ [/მასაჟ|massage|массаж/,'stones'],
+ [/სახის|სახე(?!ლ)|პილინგ|წმენდ|კოსმეტ|მასკ|\bface|facial|peel|clean|cosmet|mask|лиц|пилинг|чистк|косметол|маск/,'face'],
+ [/სპა|\bspa\b|спа|relax|რელაქს|პარაფინ|paraffin|парафин/,'lotus']
+];
+const IFB=['flower','star','drop','lotus','gem'];
+const sico=s=>{
+ if(SIC[s[0]])return SIC[s[0]];
+ const t=[s[1],s[5],s[6]].join(' ').toLowerCase();
+ for(const r of IR)if(r[0].test(t))return IP[r[1]];
+ let h=0;for(const c of String(s[0]))h=(h*31+c.charCodeAt(0))>>>0;
+ return IP[IFB[h%IFB.length]];
+};
+const SICD=IP.flower;
 const SCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-const scard=s=>'<button class="c scd'+(S.pk==='sv:'+s[0]&&S.sv.includes(s[0])?' pk':'')+'" data-a="sv" data-v="'+E(s[0])+'" aria-pressed="'+S.sv.includes(s[0])+'"><span class="si">'+ICO(SIC[s[0]]||SICD)+'</span><b>'+E(sname(s))+'</b><small>'+dur(s[4])+' სთ</small><span class="sp">'+s[2]+' ₾</span><span class="ck">'+SCK+'</span></button>';
+const scard=s=>'<button class="c scd'+(S.pk==='sv:'+s[0]&&S.sv.includes(s[0])?' pk':'')+'" data-a="sv" data-v="'+E(s[0])+'" aria-pressed="'+S.sv.includes(s[0])+'"><span class="si">'+ICO(sico(s))+'</span><b>'+E(sname(s))+'</b><span class="sf"><small>'+dur(s[4])+' სთ</small><span class="sp">'+s[2]+' ₾</span></span><span class="ck">'+SCK+'</span></button>';
 let VK=null;
 const stp=()=>{const cur=S.st||1,pc=S.pc||1,N=['მომსახურება','თარიღი','დრო','დადასტურება'];S.pc=cur;
  return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur-1?'stf'+(i>=pc-1?' nw':''):i===cur-1?'stc':'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span><b>'+N[cur-1]+'</b></div></div>'};
@@ -420,7 +503,8 @@ async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
  if(a==='theme'){const t=DK()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('suzies_theme',t)}catch(e){}render();return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
- if(a==='lang'){LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}render();return}
+ if(a==='lmenu'){S.lm=!S.lm;render();return}
+ if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}render();return}
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
  try{
  if(a==='sv'){S.sv=S.sv.includes(v)?S.sv.filter(x=>x!==v):[...S.sv,v];if(S.t&&!fits(S.d,S.t))S.t=null}
@@ -495,9 +579,9 @@ async function act(a,v){
  }catch(e){S.e='ვერ მოხერხდა, სცადეთ თავიდან.'}
  S.busy=0;render();
 }
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a,t.dataset.v)});
+document.addEventListener('click',e=>{if(S.lm&&!e.target.closest('.lgm')){S.lm=false;render()}const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a,t.dataset.v)});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){S[k]=e.target.value;if(k==='q'){S.qp=e.target.selectionStart;S.f='q';render()}}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.enter)act(e.target.dataset.enter)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.lm){S.lm=false;render();return}if(e.key==='Enter'&&e.target.dataset.enter)act(e.target.dataset.enter)});
 if(location.hash==='#admin')S.v='adm';
 addEventListener('hashchange',async()=>{if(location.hash==='#admin'){S.v='adm';if(ADM)await loadAll();render()}});
 (async()=>{render();try{await Promise.all([loadBusy(),loadSV(),chk()]);if(ADM)await loadAll()}catch(e){}render()})();
