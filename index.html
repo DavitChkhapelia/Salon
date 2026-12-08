@@ -243,7 +243,8 @@ h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;backgro
 html[data-vt=dark]::view-transition-old(root){z-index:2}
 html[data-vt=dark]::view-transition-new(root){z-index:1}
 html[data-vt=light]::view-transition-old(root){z-index:1}
-html[data-vt=light]::view-transition-new(root){z-index:2}
+html[data-vt=light]::view-transition-new(root){z-index:2;clip-path:circle(0px at var(--vx,50%) var(--vy,0px))}
+html[data-vt=dark]::view-transition-old(root){clip-path:circle(var(--vr,150vmax) at var(--vx,50%) var(--vy,0px))}
 </style>
 </head>
 <body>
@@ -533,15 +534,17 @@ function switchTheme(btn){
  if(!document.startViewTransition||RM()||!btn){apply();return}
  const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+ if(window.TV){try{TV.skipTransition()}catch(e){}}
+ de.style.setProperty('--vx',x+'px');de.style.setProperty('--vy',y+'px');de.style.setProperty('--vr',R+'px');
  de.dataset.vt=t;
- const vt=document.startViewTransition(apply);
+ const vt=window.TV=document.startViewTransition(apply);
  vt.ready.then(()=>{
   const full='circle('+R+'px at '+x+'px '+y+'px)',zero='circle(0px at '+x+'px '+y+'px)';
   const o={duration:850,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
   if(t==='light')de.animate({clipPath:[zero,full]},Object.assign({pseudoElement:'::view-transition-new(root)'},o));
   else de.animate({clipPath:[full,zero]},Object.assign({pseudoElement:'::view-transition-old(root)'},o));
  }).catch(()=>{});
- vt.finished.finally(()=>{delete de.dataset.vt});
+ vt.finished.finally(()=>{if(window.TV===vt){delete de.dataset.vt;window.TV=null}});
 }
 async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
