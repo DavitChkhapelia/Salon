@@ -319,7 +319,7 @@ const svc=id=>SV.find(s=>s[0]===id)||[id,id,0,false,1];
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===9&&d[0]==='5')d='995'+d;return /^9955\d{8}$/.test(d)?d:null};
 const pretty=d=>'+'+d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6,8)+' '+d.slice(8,10)+' '+d.slice(10);
-const days=()=>{const r=[];for(let i=0;i<14;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const k=key(d);if(d.getDay()!==1&&!HRS.every(x=>past(k,pad(x)+':00')))r.push(k)}return r};
+const days=()=>{const r=[];for(let i=0;r.length<14&&i<30;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const k=key(d);if(d.getDay()!==1&&!HRS.every(x=>past(k,pad(x)+':00')))r.push(k)}return r};
 const past=(k,t)=>when(k,t)<=new Date();
 const chip=(a,v,t,sub,on,dis)=>'<button class="c'+(on&&S.pk===a+':'+v?' pk':'')+'" data-a="'+a+'" data-v="'+E(v)+'" aria-pressed="'+!!on+'"'+(dis?' disabled':'')+'><b>'+E(t)+'</b>'+(sub?'<small>'+E(sub)+'</small>':'')+'</button>';
 const err=()=>S.e?'<p class="e" role="alert">'+E(S.e)+'</p>':'';
