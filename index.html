@@ -293,48 +293,6 @@ const span=(t,n)=>t+'–'+hm(mins(t)+n);
 const nz=b=>({id:b.id,n:b.name,p:b.phone,s:b.services||[],m:b.minutes||60,d:b.d,t:String(b.t).slice(0,5)});
 async function loadBusy(){const r=await SB.rpc('busy_slots');BUSY=new Map();(r.data||[]).forEach(x=>{const a=BUSY.get(x.slot_date)||[];a.push([mins(String(x.t_start)),mins(String(x.t_end))]);BUSY.set(x.slot_date,a)})}
 async function loadSV(){const r=await SB.from('services').select('*').order('sort').order('created_at');if(!r.error&&r.data&&r.data.length)SV=r.data.map(s=>[s.id,s.name,s.price,s.active,s.duration_min||60,s.name_en||'',s.name_ru||''])}
-
-const HAS_KA=t=>/[\u10A0-\u10FF]/.test(t),HAS_RU=t=>/[\u0400-\u04FF]/.test(t),HAS_EN=t=>/[A-Za-z]/.test(t);
-const LANGOF=t=>HAS_KA(t)?'ka':HAS_RU(t)?'ru':'en';
-async function tr1(q,from,to){
- if(!q||from===to)return q;
- try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+from+'&tl='+to+'&dt=t&q='+encodeURIComponent(q));
-  if(r.ok){const j=await r.json();const o=(j[0]||[]).map(x=>x[0]).join('').trim();if(o)return o}}catch(e){}
- try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+from+'|'+to);
-  if(r.ok){const j=await r.json();const o=(j.responseData&&j.responseData.translatedText||'').trim();if(o&&!/MYMEMORY WARNING/i.test(o))return o}}catch(e){}
- return '';
-}
-/* in: {ka,en,ru} as typed. Returns {ka,en,ru} with every empty/wrong-language field filled by translation. */
-async function fillNames(n,force){
- const o={ka:(n.ka||'').trim(),en:(n.en||'').trim(),ru:(n.ru||'').trim()};
- const ok={ka:t=>HAS_KA(t),en:t=>t&&!HAS_KA(t)&&!HAS_RU(t),ru:t=>t&&!HAS_KA(t)};
- // source = first non-empty field, in order ka, ru, en; its language is detected by script
- const srcTxt=o.ka||o.ru||o.en;if(!srcTxt)return o;
- const srcLang=LANGOF(srcTxt);
- // if a field holds text in the wrong language, treat it as the source text
- const wrong=['ka','en','ru'].filter(l=>o[l]&&!ok[l](o[l]));
- for(const l of wrong){const real=LANGOF(o[l]);if(!o[real]||!ok[real](o[real])){o[real]=o[l]}if(real!==l)o[l]=''}
- const base=o[srcLang]&&ok[srcLang](o[srcLang])?srcLang:(['ka','ru','en'].find(l=>o[l]&&ok[l](o[l]))||srcLang);
- for(const l of ['ka','en','ru']){
-  if(force.includes(l)||!o[l]||!ok[l](o[l])){const t=await tr1(o[base],base,l);if(t)o[l]=t.slice(0,60)}
- }
- return o;
-}
-let TRBUSY=false;
-async function translateMissing(){
- if(TRBUSY||!ADM)return false;TRBUSY=true;let ch=false;
- try{for(const s of SV){
-  const [id,ka,,,,en,ru]=s;
-  const needEn=!en||HAS_KA(en)||HAS_RU(en),needRu=!ru||HAS_KA(ru);
-  if(!needEn&&!needRu)continue;
-  const src=HAS_KA(ka)?ka:(en&&!HAS_KA(en)&&!HAS_RU(en)?en:(ru&&!HAS_KA(ru)?ru:ka));
-  const from=LANGOF(src),upd={};
-  if(needEn){const t=await tr1(src,from,'en');if(t)upd.name_en=t.slice(0,60)}
-  if(needRu){const t=await tr1(src,from,'ru');if(t)upd.name_ru=t.slice(0,60)}
-  if(Object.keys(upd).length){const r=await SB.from('services').update(upd).eq('id',id);if(!r.error)ch=true}
- }}catch(e){}
- TRBUSY=false;if(ch)await loadSV();return ch;
-}
 async function loadMy(){const r=await SB.rpc('my_bookings',{p_token:TK});MY=(r.data||[]).map(nz)}
 async function loadAll(){const nr=await SB.from('clients').select('phone,note');NT={};(nr.data||[]).forEach(x=>{NT[x.phone]=x.note});const [r,k]=await Promise.all([SB.from('bookings').select('*').order('d').order('t'),SB.from('blocks').select('*').gte('d',key(new Date())).order('d').order('t_from')]);ALL=(r.data||[]).map(nz);BL=(k.data||[]).map(b=>({id:b.id,d:b.d,f:String(b.t_from).slice(0,5),t:String(b.t_to).slice(0,5),n:b.note}))}
 async function chk(){const r=await SB.auth.getSession();ADM=false;if(r.data.session){const a=await SB.rpc('is_admin');ADM=a.data===true}}
@@ -502,18 +460,11 @@ async function act(a,v){
  else if(a==='at'){S.at=v;S.m='';S.cx=null;scrollTo(0,0)}
  else if(a==='ssave'||a==='sadd'){
   const add=a==='sadd',nm=(add?S.nsn:(S['sn_'+v]!==undefined?S['sn_'+v]:svc(v)[1])).trim(),pr=String(add?S.nsp:(S['sp_'+v]!==undefined?S['sp_'+v]:svc(v)[2])).trim(),p=pr===''?NaN:Number(pr),du=add?S.nsd:(S['sd_'+v]!==undefined?S['sd_'+v]:dur(svc(v)[4])),dn=parseDur(du),en=String(add?S.nse:(S['se_'+v]!==undefined?S['se_'+v]:(svc(v)[5]||''))).trim(),ru=String(add?S.nsr:(S['sr_'+v]!==undefined?S['sr_'+v]:(svc(v)[6]||''))).trim();
-  let nm2=nm,en2=en,ru2=ru;
-  if(nm&&nm.length<=60&&en.length<=60&&ru.length<=60){
-   const old=add?null:svc(v),force=[];
-   if(old){if(nm!==old[1])force.push('en','ru')}
-   const f=await fillNames({ka:nm,en,ru},force);
-   nm2=f.ka||nm;en2=f.en;ru2=f.ru;
-  }
   if(!nm||nm.length>60||en.length>60||ru.length>60)S.se='სახელი უნდა იყოს 1–60 სიმბოლო.';
   else if(!Number.isInteger(p)||p<0||p>99999)S.se='ფასი უნდა იყოს მთელი რიცხვი.';
   else if(!(dn>=1&&dn<=540))S.se='ხანგრძლივობა ჩაწერეთ ფორმატით 1:30 (მაქსიმუმ 9:00).';
   else{
-   const r=add?await SB.from('services').insert({id:'s'+Math.random().toString(36).slice(2,8),name:nm2,name_en:en2,name_ru:ru2,price:p,duration_min:dn,sort:(SV.length+1)*10}):await SB.from('services').update({name:nm2,name_en:en2,name_ru:ru2,price:p,duration_min:dn}).eq('id',v);
+   const r=add?await SB.from('services').insert({id:'s'+Math.random().toString(36).slice(2,8),name:nm,name_en:en,name_ru:ru,price:p,duration_min:dn,sort:(SV.length+1)*10}):await SB.from('services').update({name:nm,name_en:en,name_ru:ru,price:p,duration_min:dn}).eq('id',v);
    if(r.error)S.se='ვერ მოხერხდა, სცადეთ თავიდან.';
    else{if(add){S.nsn=S.nse=S.nsr=S.nsp='';S.nsd='1:00'}else{delete S['sn_'+v];delete S['se_'+v];delete S['sr_'+v];delete S['sp_'+v];delete S['sd_'+v]}S.m=add?'მომსახურება დაემატა.':'შენახულია.';await loadSV();scrollTo(0,0)}
   }
@@ -539,7 +490,7 @@ async function act(a,v){
  else if(a==='dsel'){S.dsel=S.dsel===v?null:v;S.cx=null}
  else if(a==='dnew'){const k=S.dd||key(new Date());S.at='bk';S.d=k;S.t=fits(k,v)?v:null;S.m='';scrollTo(0,0)}
  else if(a==='sp')S.sp=v;
- else if(a==='alogin'){const r=await SB.auth.signInWithPassword({email:S.em.trim(),password:S.pw});if(r.error)S.e='შესვლა ვერ მოხერხდა.';else{S.pw='';await chk();if(ADM){await loadAll();translateMissing().then(c=>{if(c)render()})}else S.e='ამ ანგარიშს ადმინის უფლება არ აქვს.'}}
+ else if(a==='alogin'){const r=await SB.auth.signInWithPassword({email:S.em.trim(),password:S.pw});if(r.error)S.e='შესვლა ვერ მოხერხდა.';else{S.pw='';await chk();if(ADM)await loadAll();else S.e='ამ ანგარიშს ადმინის უფლება არ აქვს.'}}
  else if(a==='aout'){await SB.auth.signOut();ADM=false;S.v='book'}
  }catch(e){S.e='ვერ მოხერხდა, სცადეთ თავიდან.'}
  S.busy=0;render();
@@ -549,7 +500,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){S[k]=e.t
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.enter)act(e.target.dataset.enter)});
 if(location.hash==='#admin')S.v='adm';
 addEventListener('hashchange',async()=>{if(location.hash==='#admin'){S.v='adm';if(ADM)await loadAll();render()}});
-(async()=>{render();try{await Promise.all([loadBusy(),loadSV(),chk()]);if(ADM){await loadAll();render();if(await translateMissing())render()}}catch(e){}render()})();
+(async()=>{render();try{await Promise.all([loadBusy(),loadSV(),chk()]);if(ADM)await loadAll()}catch(e){}render()})();
 </script>
 </body>
 </html>
