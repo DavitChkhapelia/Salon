@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="ka" data-theme="dark">
+<html lang="ka">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem('suzies_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>Suzie’s — ჯავშანი</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
@@ -114,6 +115,7 @@ footer{font-size:13px}
 .dbk{position:absolute;left:56px;right:0;z-index:2;box-sizing:border-box;text-align:left;font:inherit;font-size:14px;line-height:1.3;color:var(--tx);background:var(--ti);border:0;border-left:4px solid var(--ac);border-radius:8px;padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
 .dbk span{color:var(--mu);font-size:13px}.dbk.on{outline:3px solid var(--ac)}
 .dnw{position:absolute;left:48px;right:0;height:2px;background:var(--er);z-index:3;pointer-events:none}
+.th{display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -157,12 +159,18 @@ const X=[
 ['შეიყვანეთ სახელი.','Please enter your name.','Введите имя.'],
 ['შეიყვანეთ სწორი ნომერი, მაგალითად 5XX XX XX XX.','Please enter a valid number, e.g. 5XX XX XX XX.','Введите корректный номер, например 5XX XX XX XX.'],
 ['დავით თავხელიძის ქ. 1 თბილისი','1 Davit Tavkhelidze St., Tbilisi','ул. Давида Тавхелидзе, 1, Тбилиси'],
-['უკან','Back','Назад'],['წინ','Next','Вперёд']];
+['უკან','Back','Назад'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд']];
 const P=[[' სთ',' h',' ч'],['ფრჩხილების დაგრძელება','Nail extensions','Наращивание ногтей'],['მანიკური','Manicure','Маникюр'],['პედიკური','Pedicure','Педикюр'],['გელ-ლაქი','Gel polish','Гель-лак'],['სუზი ფიფია','Suzie Pipia','Сузи Пипия']];
 const TR=new Map(X.map(r=>[r[0],r])),PM=new Map(P.map(r=>[r[0],r])),PR=new RegExp(P.map(r=>r[0]).sort((a,b)=>b.length-a.length).map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function trDom(root,l){const i=l==='en'?1:2,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);
  ns.forEach(n=>{const v=n.nodeValue,t=v.trim(),r=TR.get(t);n.nodeValue=r?v.replace(t,r[i]):v.replace(PR,m=>PM.get(m)[i])});
  root.querySelectorAll('[aria-label]').forEach(e=>{const r=TR.get(e.getAttribute('aria-label'));if(r)e.setAttribute('aria-label',r[i])})}
+const DK=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)};
+const ICO=p=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const SUN=ICO('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),MOON=ICO('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
+const TS=()=>'<button class="l lb th" data-a="theme" aria-label="თემის შეცვლა" title="თემის შეცვლა">'+(DK()?SUN:MOON)+'</button>';
+function paintTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=DK()?'#1C1618':'#8E3B5A'}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>render())}catch(e){}
 const LS=()=>'<span class="lgs" role="group" aria-label="Language">'+[['ka','KA'],['en','EN'],['ru','RU']].map(x=>'<button class="l lb" data-a="lang" data-v="'+x[0]+'" aria-pressed="'+(LANG===x[0])+'">'+x[1]+'</button>').join('')+'</span>';
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -291,13 +299,14 @@ addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie’s</button><nav>'+(S.v==='adm'?'':LS())+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie’s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
  if(L!=='ka')trDom(document.getElementById('app'),L);
  const n=document.getElementById('sc');if(n)n.scrollLeft=S.sx||0;
  if(S.f){const el=document.getElementById(S.f);if(el){el.focus();if(S.f==='q')el.setSelectionRange(S.qp,S.qp)}S.f=null}
 }
 async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
+ if(a==='theme'){const t=DK()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('suzies_theme',t)}catch(e){}render();return}
  if(a==='lang'){LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}render();return}
  if(S.busy)return;S.busy=1;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
  try{
