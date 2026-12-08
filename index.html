@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--gd:#C9A66B;--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;color-scheme:dark}
 *{box-sizing:border-box}
@@ -151,6 +151,24 @@ footer{font-size:13px}
 @keyframes draw{from{stroke-dashoffset:21}to{stroke-dashoffset:0}}
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+.ap{color:var(--gd)}
+.hd{border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,var(--gd) 20%,var(--gd) 80%,transparent) 1}
+footer.w{border-top:1px solid;border-image:linear-gradient(90deg,transparent,var(--gd) 20%,var(--gd) 80%,transparent) 1}
+h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;background:var(--gd);border-radius:2px}
+.done{max-width:720px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--okb);color:var(--ok);border-radius:20px;padding:28px 20px;margin-bottom:16px}
+.done svg{width:72px;height:72px}
+.done b{font:600 22px/1.3 'Noto Serif Georgian',serif}
+.done span{color:var(--mu);font-size:15px}
+.done circle{stroke-dasharray:202;stroke-dashoffset:0}
+.done path{stroke-dasharray:42;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+.done svg{animation:dpop .4s ease-out}
+.done circle{animation:dring .55s ease-out backwards}
+.done path{animation:dtick .35s .45s ease-out backwards}
+@keyframes dpop{from{transform:scale(.8)}to{transform:scale(1)}}
+@keyframes dring{from{stroke-dashoffset:202}to{stroke-dashoffset:0}}
+@keyframes dtick{from{stroke-dashoffset:42}to{stroke-dashoffset:0}}
+}
 </style>
 </head>
 <body>
@@ -194,7 +212,7 @@ const X=[
 ['შეიყვანეთ სახელი.','Please enter your name.','Введите имя.'],
 ['შეიყვანეთ სწორი ნომერი, მაგალითად 5XX XX XX XX.','Please enter a valid number, e.g. 5XX XX XX XX.','Введите корректный номер, например 5XX XX XX XX.'],
 ['დავით თავხელიძის ქ. 1 თბილისი','1 Davit Tavkhelidze St., Tbilisi','ул. Давида Тавхелидзе, 1, Тбилиси'],
-['უკან','Back','Назад'],['ჯავშნის ნაბიჯები','Booking steps','Шаги записи'],['მომსახურება','Service','Услуга'],['ოსტატი','Specialist','Мастер'],['თარიღი','Date','Дата'],['დრო','Time','Время'],['დადასტურება','Confirmation','Подтверждение'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд']];
+['უკან','Back','Назад'],['გელოდებით!','See you soon!','Ждём вас!'],['ჯავშნის ნაბიჯები','Booking steps','Шаги записи'],['მომსახურება','Service','Услуга'],['ოსტატი','Specialist','Мастер'],['თარიღი','Date','Дата'],['დრო','Time','Время'],['დადასტურება','Confirmation','Подтверждение'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд']];
 const P=[['ნაბიჯი','Step','Шаг'],[' სთ',' h',' ч'],['ფრჩხილების დაგრძელება','Nail extensions','Наращивание ногтей'],['მანიკური','Manicure','Маникюр'],['პედიკური','Pedicure','Педикюр'],['გელ-ლაქი','Gel polish','Гель-лак'],['სუზი ფიფია','Suzie Pipia','Сузи Пипия']];
 const TR=new Map(X.map(r=>[r[0],r])),PM=new Map(P.map(r=>[r[0],r])),PR=new RegExp(P.map(r=>r[0]).sort((a,b)=>b.length-a.length).map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function trDom(root,l){const i=l==='en'?1:2,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);
@@ -264,7 +282,8 @@ const hopts=v=>HRS.map(h=>'<option value="'+h+'"'+(+v===h?' selected':'')+'>'+pa
 const blockForm=()=>'<p class="mu">აირჩიეთ დღე და საათები, როცა არ მუშაობთ. 10:00–18:00 ნიშნავს მთელ დღეს.</p><div class="card" style="max-width:560px;display:flex;flex-direction:column;margin-bottom:12px">'+fld('bd','თარიღი','bd','','date')+'<div class="r"><div style="flex:1;min-width:130px"><label for="bf">დაწყება</label><select id="bf" data-in="bf">'+hopts(S.bf)+'</select></div><div style="flex:1;min-width:130px"><label for="bt">დასრულება (ჩათვლით)</label><select id="bt" data-in="bt">'+hopts(S.bt)+'</select></div></div>'+fld('bn','შენიშვნა (არასავალდებულო)','bn','','text')+'<div><button class="b" data-a="badd">დაბლოკვა</button></div>'+(S.be?'<p class="e" role="alert">'+E(S.be)+'</p>':'')+'</div>';
 const blockList=()=>'<h3>დაბლოკილი დრო</h3>'+(BL.length?BL.map(b=>'<div class="k"><div><div class="t">'+E(full(b.d))+'</div><div class="mu" style="margin:0">'+(b.f==='10:00'&&b.t==='18:00'?'მთელი დღე':E(b.f+'–'+b.t))+(b.n?'<br>'+E(b.n):'')+'</div></div><div class="r2"><button class="b o" data-a="bdel" data-v="'+E(b.id)+'">მოხსნა</button></div></div>').join(''):'<p class="mu">დაბლოკილი დრო არ არის.</p>');
 const svcAdmin=()=>'<p class="mu">ფასისა და სახელის ცვლილება საიტზე მაშინვე გამოჩნდება. დამალული მომსახურება ახალ ჯავშანში აღარ ჩანს, მაგრამ ძველ ჯავშნებში რჩება. ხანგრძლივობა განსაზღვრავს, რამდენ ხანს დაიკავებს ჯავშანი (ფორმატი სთ:წთ, მაგალითად 1:30).</p>'+SV.map(s=>{const id=s[0],nv=S['sn_'+id]!==undefined?S['sn_'+id]:s[1],pv=S['sp_'+id]!==undefined?S['sp_'+id]:s[2],dv=S['sd_'+id]!==undefined?S['sd_'+id]:dur(s[4]);return '<div class="k"><div style="display:grid;gap:10px;flex:1;min-width:220px"><div><label for="sn_'+E(id)+'">სახელი</label><input id="sn_'+E(id)+'" type="text" data-in="sn_'+E(id)+'" value="'+E(nv)+'"></div><div><label for="sp_'+E(id)+'">ფასი (₾)</label><input id="sp_'+E(id)+'" type="number" inputmode="numeric" min="0" data-in="sp_'+E(id)+'" value="'+E(pv)+'"></div><div><label for="sd_'+E(id)+'">ხანგრძლივობა (სთ:წთ)</label><input id="sd_'+E(id)+'" type="text" placeholder="1:30" data-in="sd_'+E(id)+'" value="'+E(dv)+'"></div></div><div class="r2">'+(s[3]?'':'<span class="p pp">დამალულია</span>')+'<button class="b" data-a="ssave" data-v="'+E(id)+'">შენახვა</button><button class="b o" data-a="stog" data-v="'+E(id)+'">'+(s[3]?'დამალვა':'ჩვენება')+'</button></div></div>'}).join('')+'<h3>ახალი მომსახურება</h3><div class="card" style="max-width:560px;display:flex;flex-direction:column;margin-bottom:12px">'+fld('nsn','სახელი','nsn','','text')+fld('nsp','ფასი (₾)','nsp','','number')+fld('nsd','ხანგრძლივობა (სთ:წთ, მაგ. 1:30)','nsd','','text')+'<div><button class="b" data-a="sadd">დამატება</button></div></div>';
-const okm=()=>S.m?'<p class="ok" role="status"><span class="okc">'+SCK+'</span>'+E(S.m)+'</p>':'';
+const DONE='ჯავშანი დადასტურებულია!',FAIL='ვერ მოხერხდა, სცადეთ თავიდან.';
+const okm=()=>!S.m?'':S.m===DONE?'<div class="done" role="status"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="32"/><path d="M22 37l10 10 18-20"/></svg><b>'+E(S.m)+'</b><span>გელოდებით!</span></div>':S.m===FAIL?'<p class="e" role="alert">'+E(S.m)+'</p>':'<p class="ok" role="status"><span class="okc">'+SCK+'</span>'+E(S.m)+'</p>';
 const tabs=()=>'<div class="w"><div class="g" style="padding-top:12px">'+[['up','მომავალი ჯავშნები ('+ALL.filter(b=>when(b.d,b.t)>new Date()).length+')'],['dy','დღე'],['ps','წარსული ჯავშნები'],['bk','ახალი ჯავშანი'],['bl','დაბლოკვა'],['sv','მომსახურებები'],['st','სტატისტიკა']].map(t=>chip('at',t[0],t[1],'',S.at===t[0])).join('')+'</div></div>';
 const admin=()=>S.rs?rsv():tabs()+(S.at==='st'?stv():S.at==='dy'?dayv():S.at==='up'?'<section class="w"><h1>მომავალი ჯავშნები</h1>'+okm()+upList()+'</section>':S.at==='ps'?'<section class="w"><h1>წარსული ჯავშნები</h1>'+okm()+pastList()+'</section>':S.at==='bl'?'<section class="w"><h1>დროის დაბლოკვა</h1>'+okm()+blockForm()+blockList()+'</section>':S.at==='sv'?'<section class="w"><h1>მომსახურებები</h1>'+okm()+(S.se?'<p class="e" role="alert">'+E(S.se)+'</p>':'')+svcAdmin()+'</section>':book(1));
 const dchip=(a,k,on)=>{const d=parse(k);return chip(a,k,WH[d.getDay()],d.getDate()+' '+MO[d.getMonth()].slice(0,3),on)};
@@ -322,7 +341,7 @@ function book(adm){
 function mine(){
  const now=new Date(),up=MY.filter(b=>when(b.d,b.t)>now),ps=MY.filter(b=>when(b.d,b.t)<=now).reverse();
  const item=(b,u)=>{return '<div class="k"><div><div class="t">'+E(names(b.s))+'</div><div class="mu" style="margin:0">'+E(full(b.d))+', '+E(span(b.t,b.m))+'<br>'+MASTER+', '+sum(b.s,2)+' ₾</div></div><div class="r2"><span class="p'+(u?'':' pp')+'">'+(u?'დადასტურებულია':'დასრულებულია')+'</span>'+(u?cxb(b.id):'<button class="b o" data-a="again" data-v="'+E(b.s.join(','))+'">ხელახლა დაჯავშნა</button>')+'</div></div>'};
- let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+(S.m?'<p class="ok" role="status">'+E(S.m)+'</p>':'')+'<p class="mu">ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.</p>';
+ let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+okm()+'<p class="mu">ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.</p>';
  if(!MY.length)return h+'<p>ჯერ არ გაქვთ ჯავშნები.</p><button class="b" data-a="go" data-v="book">დაჯავშნა</button></section>';
  if(up.length)h+='<h3>მომავალი ჯავშნები</h3>'+up.map(b=>item(b,1)).join('');
  if(ps.length)h+='<h3>წარსული ჯავშნები</h3>'+ps.map(b=>item(b,0)).join('');
@@ -341,7 +360,7 @@ addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie’s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;
