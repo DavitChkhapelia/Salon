@@ -353,7 +353,7 @@ const nz=b=>({id:b.id,n:b.name,p:b.phone,s:b.services||[],m:b.minutes||60,d:b.d,
 async function loadBusy(){const r=await SB.rpc('busy_slots');BUSY=new Map();(r.data||[]).forEach(x=>{const a=BUSY.get(x.slot_date)||[];a.push([mins(String(x.t_start)),mins(String(x.t_end))]);BUSY.set(x.slot_date,a)})}
 async function loadSV(){const r=await SB.from('services').select('*').order('sort').order('created_at');if(!r.error&&r.data&&r.data.length)SV=r.data.map(s=>[s.id,s.name,s.price,s.active,s.duration_min||60,s.name_en||'',s.name_ru||''])}
 async function loadMy(){const r=await SB.rpc('my_bookings',{p_token:TK});MY=(r.data||[]).map(nz)}
-const TG_BOT='YOUR_BOT_USERNAME';
+const TG_BOT='David_Jrbot';
 let TGL=false;
 const TGON=()=>TG_BOT!=='YOUR_BOT_USERNAME';
 async function loadTg(){if(!TGON())return;try{const r=await SB.rpc('tg_linked',{p_token:TK});TGL=r.data===true}catch(e){}}
