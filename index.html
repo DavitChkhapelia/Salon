@@ -227,6 +227,23 @@ h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;backgro
 .scd .ck{top:14px;right:14px}
 .sg .scd{display:flex;flex-direction:column}
 @media (max-width:640px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sg .scd{padding:14px 12px 12px}.scd b{font-size:15px}}
+
+/* ---- v3: intro / language / theme animations ---- */
+@media (prefers-reduced-motion:no-preference){
+.rv-i{animation:rvi .75s cubic-bezier(.2,.8,.2,1) var(--rd,0ms) backwards}
+.rv-l{animation:rvl .5s cubic-bezier(.2,.8,.2,1) var(--rd,0ms) backwards}
+.rv-c{animation:rvc .7s ease-out backwards}
+@keyframes rvi{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+@keyframes rvl{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+@keyframes rvc{from{opacity:0}}
+.tspin{animation:tspin .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes tspin{from{transform:rotate(-120deg) scale(.4);opacity:0}}
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-vt=dark]::view-transition-old(root){z-index:2}
+html[data-vt=dark]::view-transition-new(root){z-index:1}
+html[data-vt=light]::view-transition-old(root){z-index:1}
+html[data-vt=light]::view-transition-new(root){z-index:2}
 </style>
 </head>
 <body>
@@ -439,7 +456,7 @@ const SCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="c
 const scard=s=>'<button class="c scd'+(S.pk==='sv:'+s[0]&&S.sv.includes(s[0])?' pk':'')+'" data-a="sv" data-v="'+E(s[0])+'" aria-pressed="'+S.sv.includes(s[0])+'"><span class="si">'+ICO(sico(s))+'</span><b>'+E(sname(s))+'</b><span class="sf"><small>'+dur(s[4])+' სთ</small><span class="sp">'+s[2]+' ₾</span></span><span class="ck">'+SCK+'</span></button>';
 let VK=null;
 const stp=()=>{const cur=S.st||1,pc=S.pc||1,N=['მომსახურება','თარიღი','დრო','დადასტურება'];S.pc=cur;
- return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur-1?'stf'+(i>=pc-1?' nw':''):i===cur-1?'stc':'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span><b>'+N[cur-1]+'</b></div></div>'};
+ return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span><b>'+N[cur-1]+'</b></div></div>'};
 const WT=['აირჩიეთ მომსახურება','აირჩიეთ თარიღი','აირჩიეთ დრო','დადასტურება'];
 let MV=0;
 async function stepTo(n,dir,via){if(MV)return;MV=1;const el=document.querySelector('.wz');
@@ -495,16 +512,43 @@ function render(){
  const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div><span class="fi"><a href="https://www.google.com/maps/search/?api=1&amp;query=1%20Davit%20Tavkhelidze%20St%2C%20Tbilisi" target="_blank" rel="noopener">დავით თავხელიძის ქ. 1 თბილისი</a></span><span class="fi">10:00–18:00</span></div><div>'+TEL+'</div>'+'</footer>';
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
- S.pk=null;S.dir=null;
+ S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
  const n=document.getElementById('sc');if(n)n.scrollLeft=S.sx||0;
  if(S.f){const el=document.getElementById(S.f);if(el){el.focus();if(S.f==='q')el.setSelectionRange(S.qp,S.qp)}S.f=null}
 }
+let ANIM=null;
+const RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function stagger(root,kind){
+ if(!root||RM())return;
+ const sel='h1,h2,h3,label,p,dt,dd,.c,.b,.l,.k,.ar,.lg,.stb,.stl,.done,.ok,.dtl,input,select,textarea,footer>div,.wb>div,.ws';
+ const els=[...root.querySelectorAll(sel)].filter(el=>!el.parentElement.closest(sel));
+ const cl=kind==='intro'?'rv-i':'rv-l',step=kind==='intro'?55:28,max=kind==='intro'?900:380;
+ els.forEach((el,i)=>{el.style.setProperty('--rd',Math.min(i*step,max)+'ms');el.classList.add(cl)});
+ root.querySelectorAll('.card').forEach(c=>c.classList.add('rv-c'));
+ setTimeout(()=>root.querySelectorAll('.rv-i,.rv-l,.rv-c').forEach(e=>{e.classList.remove('rv-i','rv-l','rv-c');e.style.removeProperty('--rd')}),max+1200);
+}
+function switchTheme(btn){
+ const t=DK()?'light':'dark',de=document.documentElement;
+ const apply=()=>{de.setAttribute('data-theme',t);try{localStorage.setItem('suzies_theme',t)}catch(e){}render();const i=document.querySelector('.th svg');if(i&&!RM())i.classList.add('tspin')};
+ if(!document.startViewTransition||RM()||!btn){apply();return}
+ const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+ de.dataset.vt=t;
+ const vt=document.startViewTransition(apply);
+ vt.ready.then(()=>{
+  const full='circle('+R+'px at '+x+'px '+y+'px)',zero='circle(0px at '+x+'px '+y+'px)';
+  const o={duration:850,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
+  if(t==='light')de.animate({clipPath:[zero,full]},Object.assign({pseudoElement:'::view-transition-new(root)'},o));
+  else de.animate({clipPath:[full,zero]},Object.assign({pseudoElement:'::view-transition-old(root)'},o));
+ }).catch(()=>{});
+ vt.finished.finally(()=>{delete de.dataset.vt});
+}
 async function act(a,v){
  if(a==='sl'){const el=document.getElementById('sc');if(el)el.scrollBy({left:+v*270,behavior:'smooth'});return}
- if(a==='theme'){const t=DK()?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('suzies_theme',t)}catch(e){}render();return}
+ if(a==='theme'){switchTheme(document.querySelector('[data-a=theme]'));return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
  if(a==='lmenu'){S.lm=!S.lm;render();return}
- if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}render();return}
+ if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
  try{
  if(a==='sv'){S.sv=S.sv.includes(v)?S.sv.filter(x=>x!==v):[...S.sv,v];if(S.t&&!fits(S.d,S.t))S.t=null}
@@ -584,7 +628,10 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){S[k]=e.t
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.lm){S.lm=false;render();return}if(e.key==='Enter'&&e.target.dataset.enter)act(e.target.dataset.enter)});
 if(location.hash==='#admin')S.v='adm';
 addEventListener('hashchange',async()=>{if(location.hash==='#admin'){S.v='adm';if(ADM)await loadAll();render()}});
-(async()=>{render();try{await Promise.all([loadBusy(),loadSV(),chk()]);if(ADM)await loadAll()}catch(e){}render()})();
+(async()=>{let done=false;const ld=(async()=>{try{await Promise.all([loadBusy(),loadSV(),chk()]);if(ADM)await loadAll()}catch(e){}done=true})();
+await Promise.race([ld,new Promise(r=>setTimeout(r,900))]);
+ANIM='intro';render();
+if(!done){await ld;render()}})();
 </script>
 </body>
 </html>
