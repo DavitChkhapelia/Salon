@@ -746,7 +746,7 @@ async function act(a,v){
 document.addEventListener('click',e=>{if(S.lm&&!e.target.closest('.lgm')){S.lm=false;render()}const t=e.target.closest('[data-a]');if(t&&!t.disabled)act(t.dataset.a,t.dataset.v)});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k){S[k]=e.target.value;if(k==='q'){S.qp=e.target.selectionStart;S.f='q';render()}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.lm){S.lm=false;render();return}if(e.key==='Enter'&&e.target.dataset.enter)act(e.target.dataset.enter)});
-const adminPwa=()=>{const a=location.hash==='#admin',l=document.querySelector('link[rel=manifest]'),t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(l)l.href=a?'/manifest-admin.webmanifest':'/manifest.webmanifest';if(t)t.content=a?'Suzie’s Admin':'Suzie’s'};
+const adminPwa=()=>{const a=location.hash==='#admin',l=document.querySelector('link[rel=manifest]'),t=document.querySelector('meta[name=apple-mobile-web-app-title]');if(l)l.href=a?'/manifest-admin.webmanifest':'/manifest.webmanifest';if(t)t.content=a?'Suzie’s Admin':'Suzie’s';const ai=document.querySelector('link[rel=apple-touch-icon]');if(ai)ai.href=a?'/apple-touch-icon-admin.png':'/apple-touch-icon.png'};
 if(location.hash==='#admin')S.v='adm';
 adminPwa();
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&TGON()&&!TGL){await loadTg();if(TGL){await loadMy();render()}}});
