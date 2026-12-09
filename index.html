@@ -253,6 +253,61 @@ footer.w{text-align:center}
 .tgb{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 20px;max-width:720px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px}
 .tgb .mu{margin:0}
 .tgb .b{display:inline-flex;align-items:center;gap:8px}
+/* ---- v4: success animation, skeletons, day off, spacing / contrast / a11y ---- */
+.done{position:relative;overflow:hidden}
+.cfb{display:none}
+@media (prefers-reduced-motion:no-preference){
+.done:not(.fx) svg,.done:not(.fx) circle,.done:not(.fx) path{animation:none}
+.done.fx{animation:dcard .55s cubic-bezier(.2,1.3,.4,1) calc(0ms - var(--el,0ms)) backwards}
+.done.fx svg{animation:dpop .45s ease-out calc(0ms - var(--el,0ms)) backwards}
+.done.fx circle{animation:dring .55s ease-out calc(0ms - var(--el,0ms)) backwards}
+.done.fx path{animation:dtick .35s ease-out calc(450ms - var(--el,0ms)) backwards}
+.done.fx b{animation:dup .45s ease-out calc(250ms - var(--el,0ms)) backwards}
+.done.fx span{animation:dup .45s ease-out calc(380ms - var(--el,0ms)) backwards}
+.done.fx .cfb{display:block;position:absolute;left:50%;top:64px;width:0;height:0}
+.done>svg,.done>b,.done>span{position:relative;z-index:1}
+.cfb{z-index:0}
+.cfb i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:cfly var(--du) cubic-bezier(.15,.7,.3,1) calc(var(--dl) - var(--el,0ms)) forwards}
+@keyframes dcard{from{transform:scale(.93);opacity:.4}to{transform:none;opacity:1}}
+@keyframes dup{from{opacity:0;transform:translateY(8px)}}
+@keyframes cfly{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 46px)) rotate(var(--r)) scale(1)}}
+.sk{background:linear-gradient(90deg,var(--bd) 25%,var(--ti) 50%,var(--bd) 75%);background-size:200% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+}
+.sk{background:var(--bd);border-radius:12px}
+.skc{min-height:132px;border-radius:16px}
+.skt{height:44px}
+.skd{height:60px}
+.c.off{border-style:dashed;background:transparent;opacity:.7}
+.c.off b{color:var(--mu);font-weight:500}
+.c.off small{font-size:12px}
+:root{--mu:#5F4F55;--sp-1:8px;--sp-2:12px;--sp-3:16px;--sp-4:24px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mu:#C4B3B9}}
+:root[data-theme="dark"]{--mu:#C4B3B9}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+button,a,.c,.b,.l,.ar{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:1}
+h1,h2,h3,.wh{text-wrap:balance}
+.mu,.n{text-wrap:pretty}
+h1{margin:var(--sp-4) 0 var(--sp-1)}
+.mu{margin:0 0 20px}
+.card{padding:var(--sp-4);gap:var(--sp-4)}
+.g{gap:var(--sp-2)}
+.sg,.dg,.tm{gap:10px}
+.c{min-height:44px}
+.hd a.b,.lg{min-height:44px}
+.b{min-height:46px}
+.c small,.n,.stl,footer{font-size:14px}
+.c:disabled{opacity:.55}
+.c.off:disabled{opacity:.7}
+a:not(.b){text-underline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.b:focus-visible,.ar:focus-visible{box-shadow:0 0 0 3px var(--bg)}
+::selection{background:var(--ti);color:var(--tx)}
+@media (max-width:640px){.card{padding:var(--sp-3);gap:20px}h1{margin-top:var(--sp-3)}}
 </style>
 </head>
 <body>
@@ -288,7 +343,7 @@ const X=[
 ['ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.','These bookings are visible only on this device. Sign-in by phone number will be added later.','Эти записи видны только на этом устройстве. Вход по номеру телефона появится позже.'],
 ['Telegram-ის შეტყობინებები ჩართულია','Telegram notifications are on','Уведомления в Telegram включены'],['შეტყობინებები Telegram-ში','Notifications in Telegram','Уведомления в Telegram'],
 ['მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 1 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.','Get a confirmation and a reminder 1 hour before your visit. After you confirm your number in the bot, all your bookings will appear on this device.','Получите подтверждение и напоминание за 1 час до визита. После подтверждения номера в боте все ваши записи появятся на этом устройстве.'],
-['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
+['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['დასვენება','Day off','Выходной'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
 ['დადასტურებულია','Confirmed','Подтверждена'],['დასრულებულია','Completed','Завершена'],
 ['ხელახლა დაჯავშნა','Book again','Записаться снова'],['გაუქმება','Cancel','Отменить'],
 ['დიახ, გაუქმება','Yes, cancel','Да, отменить'],['არა','No','Нет'],
@@ -389,7 +444,7 @@ const blockForm=()=>'<p class="mu">აირჩიეთ დღე და სა
 const blockList=()=>'<h3>დაბლოკილი დრო</h3>'+(BL.length?BL.map(b=>'<div class="k"><div><div class="t">'+E(full(b.d))+'</div><div class="mu" style="margin:0">'+(b.f==='10:00'&&b.t==='18:00'?'მთელი დღე':E(b.f+'–'+b.t))+(b.n?'<br>'+E(b.n):'')+'</div></div><div class="r2"><button class="b o" data-a="bdel" data-v="'+E(b.id)+'">მოხსნა</button></div></div>').join(''):'<p class="mu">დაბლოკილი დრო არ არის.</p>');
 const svcAdmin=()=>'<p class="mu">ფასისა და სახელის ცვლილება საიტზე მაშინვე გამოჩნდება. დამალული მომსახურება ახალ ჯავშანში აღარ ჩანს, მაგრამ ძველ ჯავშნებში რჩება. ხანგრძლივობა განსაზღვრავს, რამდენ ხანს დაიკავებს ჯავშანი (ფორმატი სთ:წთ, მაგალითად 1:30).</p>'+SV.map(s=>{const id=s[0],nv=S['sn_'+id]!==undefined?S['sn_'+id]:s[1],pv=S['sp_'+id]!==undefined?S['sp_'+id]:s[2],dv=S['sd_'+id]!==undefined?S['sd_'+id]:dur(s[4]),ev=S['se_'+id]!==undefined?S['se_'+id]:(s[5]||''),rv=S['sr_'+id]!==undefined?S['sr_'+id]:(s[6]||'');return '<div class="k"><div style="display:grid;gap:10px;flex:1;min-width:220px"><div><label for="sn_'+E(id)+'">სახელი</label><input id="sn_'+E(id)+'" type="text" data-in="sn_'+E(id)+'" value="'+E(nv)+'"></div><div><label for="se_'+E(id)+'">სახელი ინგლისურად</label><input id="se_'+E(id)+'" type="text" maxlength="60" data-in="se_'+E(id)+'" value="'+E(ev)+'"></div><div><label for="sr_'+E(id)+'">სახელი რუსულად</label><input id="sr_'+E(id)+'" type="text" maxlength="60" data-in="sr_'+E(id)+'" value="'+E(rv)+'"></div><div><label for="sp_'+E(id)+'">ფასი (₾)</label><input id="sp_'+E(id)+'" type="number" inputmode="numeric" min="0" data-in="sp_'+E(id)+'" value="'+E(pv)+'"></div><div><label for="sd_'+E(id)+'">ხანგრძლივობა (სთ:წთ)</label><input id="sd_'+E(id)+'" type="text" placeholder="1:30" data-in="sd_'+E(id)+'" value="'+E(dv)+'"></div></div><div class="r2">'+(s[3]?'':'<span class="p pp">დამალულია</span>')+'<button class="b" data-a="ssave" data-v="'+E(id)+'">შენახვა</button><button class="b o" data-a="stog" data-v="'+E(id)+'">'+(s[3]?'დამალვა':'ჩვენება')+'</button></div></div>'}).join('')+'<h3>ახალი მომსახურება</h3><div class="card" style="max-width:560px;display:flex;flex-direction:column;margin-bottom:12px">'+fld('nsn','სახელი','nsn','','text')+fld('nse','სახელი ინგლისურად','nse','','text')+fld('nsr','სახელი რუსულად','nsr','','text')+fld('nsp','ფასი (₾)','nsp','','number')+fld('nsd','ხანგრძლივობა (სთ:წთ, მაგ. 1:30)','nsd','','text')+'<div><button class="b" data-a="sadd">დამატება</button></div></div>';
 const DONE='ჯავშანი დადასტურებულია!',FAIL='ვერ მოხერხდა, სცადეთ თავიდან.';
-const okm=()=>!S.m?'':S.m===DONE?'<div class="done" role="status"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="32"/><path d="M22 37l10 10 18-20"/></svg><b>'+E(S.m)+'</b><span>გელოდებით!</span></div>':S.m===FAIL?'<p class="e" role="alert">'+E(S.m)+'</p>':'<p class="ok" role="status"><span class="okc">'+SCK+'</span>'+E(S.m)+'</p>';
+const okm=()=>!S.m?'':S.m===DONE?'<div class="done'+fxc()+'" role="status"'+fxs()+'><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="32"/><path d="M22 37l10 10 18-20"/></svg><b>'+E(S.m)+'</b><span>გელოდებით!</span>'+cfb()+'</div>':S.m===FAIL?'<p class="e" role="alert">'+E(S.m)+'</p>':'<p class="ok" role="status"><span class="okc">'+SCK+'</span>'+E(S.m)+'</p>';
 const tabs=()=>'<div class="w"><div class="g" style="padding-top:12px">'+[['up','მომავალი ჯავშნები ('+ALL.filter(b=>when(b.d,b.t)>new Date()).length+')'],['dy','დღე'],['ps','წარსული ჯავშნები'],['bk','ახალი ჯავშანი'],['bl','დაბლოკვა'],['sv','მომსახურებები'],['st','სტატისტიკა']].map(t=>chip('at',t[0],t[1],'',S.at===t[0])).join('')+'</div></div>';
 const admin=()=>S.rs?rsv():tabs()+(S.at==='st'?stv():S.at==='dy'?dayv():S.at==='up'?'<section class="w"><h1>მომავალი ჯავშნები</h1>'+okm()+upList()+'</section>':S.at==='ps'?'<section class="w"><h1>წარსული ჯავშნები</h1>'+okm()+pastList()+'</section>':S.at==='bl'?'<section class="w"><h1>დროის დაბლოკვა</h1>'+okm()+blockForm()+blockList()+'</section>':S.at==='sv'?'<section class="w"><h1>მომსახურებები</h1>'+okm()+(S.se?'<p class="e" role="alert">'+E(S.se)+'</p>':'')+svcAdmin()+'</section>':book(1));
 const dchip=(a,k,on)=>{const d=parse(k);return chip(a,k,WH[d.getDay()],d.getDate()+' '+MO[d.getMonth()].slice(0,3),on)};
@@ -496,13 +551,13 @@ function wiz(){
  const ok=[S.sv.length>0,!!S.d,!!S.t];let st=S.st||1;
  if(st>1&&!ok[0])st=1;else if(st>2&&!ok[1])st=2;else if(st>3&&!ok[2])st=3;S.st=st;
  let b='';
- if(st===1)b='<p class="n" style="margin:0">შეგიძლიათ აირჩიოთ რამდენიმე.</p><div class="g sg">'+SV.filter(s=>s[3]).map(scard).join('')+'</div>';
- else if(st===2)b='<div class="g dg">'+days().map(k=>{const d=parse(k);return chip('d',k,WH[d.getDay()],d.getDate()+' '+MO[d.getMonth()].slice(0,3),S.d===k,!starts(k).length)}).join('')+'</div>';
- else if(st===3){const t=starts(S.d);b='<p class="n" style="margin:0">'+E(full(S.d))+'</p>'+(t.length?'<div class="g tm">'+t.map(m=>chip('t',hm(m),hm(m),'',S.t===hm(m))).join('')+'</div>':'<p class="n" style="margin:0">ამ დღეს თავისუფალი დრო არ არის.</p>')+err()}
+ if(st===1)b='<p class="n" style="margin:0">შეგიძლიათ აირჩიოთ რამდენიმე.</p>'+(READY?'<div class="g sg">'+SV.filter(s=>s[3]).map(scard).join('')+'</div>':skG('sg',4,'skc'));
+ else if(st===2)b=READY?'<div class="g dg">'+calDays().map(dayChip).join('')+'</div>':skG('dg',14,'skd');
+ else if(st===3){const t=starts(S.d);b='<p class="n" style="margin:0">'+E(full(S.d))+'</p>'+(!READY?skG('tm',8,'skt'):t.length?'<div class="g tm">'+t.map(m=>chip('t',hm(m),hm(m),'',S.t===hm(m))).join('')+'</div>':'<p class="n" style="margin:0">ამ დღეს თავისუფალი დრო არ არის.</p>')+err()}
  else b='<dl class="sm"><div><dt>მომსახურება</dt><dd>'+E(names(S.sv))+'</dd></div><div><dt>თარიღი</dt><dd>'+E(full(S.d))+'</dd></div><div><dt>დრო</dt><dd>'+E(span(S.t,need()))+'</dd></div><div><dt>ოსტატი</dt><dd>'+MASTER+'</dd></div><div><dt>სულ</dt><dd>'+sum(S.sv,2)+' ₾</dd></div></dl><div class="cf" style="display:grid;gap:16px">'+fnm()+fph()+'</div>'+err();
  const tot=S.sv.length?'<span>სულ</span><b>'+sum(S.sv,2)+' ₾ · '+dur(need())+' სთ</b>':'<span>აირჩიეთ მომსახურება</span>';
  const nx=st<4?'<button class="b" data-a="nx"'+(ok[st-1]?'':' disabled')+'><span>შემდეგ</span><span aria-hidden="true">→</span></button>':'<button class="b" data-a="book"'+(ok[2]?'':' disabled')+'>დაჯავშნა</button>';
- return '<section class="w wzs">'+(st===1?'<h1>დაჯავშნეთ ვიზიტი ერთ წუთში</h1><p class="mu">აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.</p>'+info():'')+stp()+'<div class="card wz'+(S.dir?' in-'+S.dir:'')+'"><h2 class="wh">'+WT[st-1]+'</h2>'+b+'</div></section><div class="wb"><div><div class="ws">'+tot+'</div><div class="wr">'+(st>1?'<button class="b o" data-a="pv"><span aria-hidden="true">←</span><span>უკან</span></button>':'')+nx+'</div></div></div>'}
+ return '<section class="w wzs">'+(st===1?'<h1>დაჯავშნეთ ვიზიტი ერთ წუთში</h1><p class="mu">აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.</p>'+info():'')+stp()+'<div class="card wz'+(S.dir?' in-'+S.dir:'')+'"'+(READY?'':' aria-busy="true"')+'><h2 class="wh">'+WT[st-1]+'</h2>'+b+'</div></section><div class="wb"><div><div class="ws">'+tot+'</div><div class="wr">'+(st>1?'<button class="b o" data-a="pv"><span aria-hidden="true">←</span><span>უკან</span></button>':'')+nx+'</div></div></div>'}
 function book(adm){
  if(!adm)return wiz();
  const ds=days(),ready=S.sv.length&&S.d&&S.t;
@@ -553,7 +608,19 @@ function render(){
  const n=document.getElementById('sc');if(n)n.scrollLeft=S.sx||0;
  if(S.f){const el=document.getElementById(S.f);if(el){el.focus();if(S.f==='q')el.setSelectionRange(S.qp,S.qp)}S.f=null}
 }
-let ANIM=null;
+let ANIM=null,READY=false;
+const FXE=()=>S.fx?Math.min(Date.now()-S.fx,3000):3000;
+const FXON=()=>FXE()<2400&&!RM();
+const fxc=()=>FXON()?' fx':'';
+const fxs=()=>FXON()?' style="--el:'+FXE()+'ms"':'';
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const cfb=()=>{if(!FXON())return '';const C=['--gd','--ac','--ok','--gd','--ac'];let h='<div class="cfb" aria-hidden="true">';
+ for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2+rnd(i)*.5,r=70+rnd(i+30)*95;
+  h+='<i style="--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r*.8-20)+'px;--r:'+Math.round(rnd(i+60)*720-360)+'deg;--c:var('+C[i%5]+');--dl:'+(350+Math.round(rnd(i+90)*200))+'ms;--du:'+(900+Math.round(rnd(i+120)*500))+'ms"></i>'}
+ return h+'</div>'};
+const skG=(cls,n,sk)=>'<div class="g '+cls+'" aria-hidden="true">'+Array.from({length:n},()=>'<div class="sk '+sk+'"></div>').join('')+'</div>';
+const calDays=()=>{const ok=days(),last=ok[ok.length-1],r=[];if(!last)return r;const w=new Set(ok);for(let i=0;i<40;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);const k=key(d);if(k>last)break;if(w.has(k)||d.getDay()===1)r.push(k)}return r};
+const dayChip=k=>{const d=parse(k);return d.getDay()===1?'<button class="c off" disabled aria-disabled="true"><b>'+WH[1]+' '+d.getDate()+'</b><small>დასვენება</small></button>':chip('d',k,WH[d.getDay()],d.getDate()+' '+MO[d.getMonth()].slice(0,3),S.d===k,!starts(k).length)};
 const RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function stagger(root,kind){
  if(!root||RM())return;
@@ -602,7 +669,7 @@ async function act(a,v){
   else{
    const r=adm?await SB.from('bookings').insert({name:S.nm.trim(),phone:n,services:S.sv,minutes:need(),d:S.d,t:S.t}):await SB.rpc('create_booking',{p_name:S.nm.trim(),p_phone:n,p_services:S.sv,p_date:S.d,p_time:S.t,p_token:TK,p_lang:LANG});
    if(r.error){S.e=/slot_taken|duplicate|exclusion/.test(r.error.message)?'ეს დრო უკვე დაკავებულია, აირჩიეთ სხვა.':'ვერ მოხერხდა, სცადეთ თავიდან.';await loadBusy();if(!adm&&/slot_taken|duplicate|exclusion/.test(r.error.message)){S.t=null;S.st=3}}
-   else{S.m=adm?'ჯავშანი დაემატა.':'ჯავშანი დადასტურებულია!';if(adm)S.at='up';S.sv=[];S.d=S.t=null;S.nm='';S.ph='';S.st=1;await loadBusy();if(adm)await loadAll();else{await loadMy();S.v='mine'}scrollTo(0,0)}
+   else{S.m=adm?'ჯავშანი დაემატა.':'ჯავშანი დადასტურებულია!';if(!adm){S.fx=Date.now();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(adm)S.at='up';S.sv=[];S.d=S.t=null;S.nm='';S.ph='';S.st=1;await loadBusy();if(adm)await loadAll();else{await loadMy();S.v='mine'}scrollTo(0,0)}
   }
  }
  else if(a==='cx')S.cx=v;
@@ -670,8 +737,8 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 addEventListener('hashchange',async()=>{if(location.hash==='#admin'){S.v='adm';if(ADM)await loadAll();render()}});
 (async()=>{let done=false;const ld=(async()=>{try{await Promise.all([loadBusy(),loadSV(),chk(),loadTg()]);if(ADM)await loadAll()}catch(e){}done=true})();
 await Promise.race([ld,new Promise(r=>setTimeout(r,900))]);
-ANIM='intro';render();
-if(!done){await ld;render()}})();
+READY=done;ANIM='intro';render();
+if(!done){await ld;READY=true;ANIM='lang';render()}})();
 </script>
 </body>
 </html>
