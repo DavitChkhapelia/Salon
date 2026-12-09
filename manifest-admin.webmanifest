@@ -1,0 +1,33 @@
+{
+  "name": "Suzie’s Admin",
+  "short_name": "Suzie’s Admin",
+  "description": "Suzie’s — ადმინისტრატორის პანელი",
+  "lang": "ka",
+  "dir": "ltr",
+  "id": "/#admin",
+  "start_url": "/#admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F4",
+  "theme_color": "#8E3B5A",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
