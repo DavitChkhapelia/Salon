@@ -9,6 +9,11 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#8E3B5A">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suzie’s">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="აირჩიეთ მომსახურება და დრო, დაჯავშნეთ ვიზიტი ერთ წუთში.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suzie’s — ონლაინ ჯავშანი">
@@ -343,7 +348,8 @@ const X=[
 ['ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.','These bookings are visible only on this device. Sign-in by phone number will be added later.','Эти записи видны только на этом устройстве. Вход по номеру телефона появится позже.'],
 ['Telegram-ის შეტყობინებები ჩართულია','Telegram notifications are on','Уведомления в Telegram включены'],['შეტყობინებები Telegram-ში','Notifications in Telegram','Уведомления в Telegram'],
 ['მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 1 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.','Get a confirmation and a reminder 1 hour before your visit. After you confirm your number in the bot, all your bookings will appear on this device.','Получите подтверждение и напоминание за 1 час до визита. После подтверждения номера в боте все ваши записи появятся на этом устройстве.'],
-['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['დასვენება','Day off','Выходной'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
+['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['დასვენება','Day off','Выходной'],['დააყენეთ ეკრანზე','Add to home screen','Добавить на главный экран'],
+['Safari-ში დააჭირეთ „გაზიარებას“ და აირჩიეთ „საწყის ეკრანზე დამატება“.','In Safari, tap Share and choose “Add to Home Screen”.','В Safari нажмите «Поделиться» и выберите «На экран “Домой”».'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
 ['დადასტურებულია','Confirmed','Подтверждена'],['დასრულებულია','Completed','Завершена'],
 ['ხელახლა დაჯავშნა','Book again','Записаться снова'],['გაუქმება','Cancel','Отменить'],
 ['დიახ, გაუქმება','Yes, cancel','Да, отменить'],['არა','No','Нет'],
@@ -601,14 +607,21 @@ addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s</div></footer>';
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s</div>'+pwa()+'</footer>';
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
  const n=document.getElementById('sc');if(n)n.scrollLeft=S.sx||0;
  if(S.f){const el=document.getElementById(S.f);if(el){el.focus();if(S.f==='q')el.setSelectionRange(S.qp,S.qp)}S.f=null}
 }
-let ANIM=null,READY=false;
+let ANIM=null,READY=false,DIP=null;
+const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const IOSD=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const pwa=()=>{if(STANDALONE()||S.v==='adm')return '';if(!DIP&&!IOSD())return '';
+ return '<div style="margin-top:8px"><button class="l" data-a="pwa">დააყენეთ ეკრანზე</button></div>'+(S.pwi&&!DIP?'<p class="n" style="margin:4px 0 0;max-width:420px">Safari-ში დააჭირეთ „გაზიარებას“ და აირჩიეთ „საწყის ეკრანზე დამატება“.</p>':'')};
+const pwaLater=()=>{if(READY&&!ANIM)setTimeout(()=>{if(!ANIM)render()},2200)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;pwaLater()});
+addEventListener('appinstalled',()=>{DIP=null;render()});
 const FXE=()=>S.fx?Math.min(Date.now()-S.fx,3000):3000;
 const FXON=()=>FXE()<2400&&!RM();
 const fxc=()=>FXON()?' fx':'';
@@ -653,6 +666,7 @@ async function act(a,v){
  if(a==='theme'){switchTheme(document.querySelector('[data-a=theme]'));return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
  if(a==='tgp'){tgPoll();return}
+ if(a==='pwa'){if(DIP){const p=DIP;DIP=null;try{p.prompt();await p.userChoice}catch(e){}render()}else{S.pwi=!S.pwi;render()}return}
  if(a==='lmenu'){S.lm=!S.lm;render();return}
  if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';TGC=null;try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
