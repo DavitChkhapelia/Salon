@@ -313,6 +313,14 @@ a:not(.b){text-underline-offset:3px}
 .b:focus-visible,.ar:focus-visible{box-shadow:0 0 0 3px var(--bg)}
 ::selection{background:var(--ti);color:var(--tx)}
 @media (max-width:640px){.card{padding:var(--sp-3);gap:20px}h1{margin-top:var(--sp-3)}}
+.pw svg{width:20px;height:20px}
+.sh{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.shb{position:absolute;inset:0;background:rgba(20,12,16,.5)}
+.shc{position:relative;width:min(520px,100%);background:var(--cd);color:var(--tx);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.shc ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.shc .b{align-self:flex-start}
+@media (min-width:600px){.sh{align-items:center}.shc{border-radius:20px}}
+@media (prefers-reduced-motion:no-preference){.shc{animation:sheet .35s cubic-bezier(.2,.9,.3,1)}.shb{animation:shfade .3s}@keyframes sheet{from{transform:translateY(40px);opacity:0}}@keyframes shfade{from{opacity:0}}}
 </style>
 </head>
 <body>
@@ -348,8 +356,16 @@ const X=[
 ['ეს ჯავშნები ჩანს მხოლოდ ამ მოწყობილობაზე. ნომრით შესვლა მოგვიანებით დაემატება.','These bookings are visible only on this device. Sign-in by phone number will be added later.','Эти записи видны только на этом устройстве. Вход по номеру телефона появится позже.'],
 ['Telegram-ის შეტყობინებები ჩართულია','Telegram notifications are on','Уведомления в Telegram включены'],['შეტყობინებები Telegram-ში','Notifications in Telegram','Уведомления в Telegram'],
 ['მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 2 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.','Get a confirmation and a reminder 2 hours before your visit. After you confirm your number in the bot, all your bookings will appear on this device.','Получите подтверждение и напоминание за 2 часа до визита. После подтверждения номера в боте все ваши записи появятся на этом устройстве.'],
-['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['დასვენება','Day off','Выходной'],['დააყენეთ ეკრანზე','Add to home screen','Добавить на главный экран'],
-['Safari-ში დააჭირეთ „გაზიარებას“ და აირჩიეთ „საწყის ეკრანზე დამატება“.','In Safari, tap Share and choose “Add to Home Screen”.','В Safari нажмите «Поделиться» и выберите «На экран “Домой”».'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
+['მომავალი ჯავშნები','Upcoming bookings','Предстоящие записи'],['დასვენება','Day off','Выходной'],
+['აპლიკაციის დაყენება','Install the app','Установить приложение'],
+['სწრაფი წვდომა ჯავშნებზე ერთი შეხებით, ბრაუზერის გარეშე.','Quick access to your bookings in one tap, no browser needed.','Быстрый доступ к записям в одно касание, без браузера.'],
+['დააჭირეთ ღილაკს „გაზიარება“ Safari-ში','Tap the Share button in Safari','Нажмите «Поделиться» в Safari'],
+['აირჩიეთ „საწყის ეკრანზე დამატება“','Choose “Add to Home Screen”','Выберите «На экран “Домой”»'],
+['დააჭირეთ „დამატება“','Tap “Add”','Нажмите «Добавить»'],
+['დახურვა','Close','Закрыть'],
+['დააყენეთ აპლიკაცია ეკრანზე, რომ ჯავშნები ერთი შეხებით გქონდეთ.','Install the app on your screen to open your bookings in one tap.','Установите приложение на экран, чтобы открывать записи в одно касание.'],
+['დაყენება','Install','Установить'],
+['მოგვიანებით','Later','Позже'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
 ['დადასტურებულია','Confirmed','Подтверждена'],['დასრულებულია','Completed','Завершена'],
 ['ხელახლა დაჯავშნა','Book again','Записаться снова'],['გაუქმება','Cancel','Отменить'],
 ['დიახ, გაუქმება','Yes, cancel','Да, отменить'],['არა','No','Нет'],
@@ -589,7 +605,7 @@ const tgBox=()=>{
 function mine(){
  const now=new Date(),up=MY.filter(b=>when(b.d,b.t)>now),ps=MY.filter(b=>when(b.d,b.t)<=now).reverse();
  const item=(b,u)=>{return '<div class="k"><div><div class="t">'+E(names(b.s))+'</div><div class="mu" style="margin:0">'+E(full(b.d))+', '+E(span(b.t,b.m))+'<br>'+MASTER+', '+sum(b.s,2)+' ₾</div></div><div class="r2"><span class="p'+(u?'':' pp')+'">'+(u?'დადასტურებულია':'დასრულებულია')+'</span>'+(u?cxb(b.id):'<button class="b o" data-a="again" data-v="'+E(b.s.join(','))+'">ხელახლა დაჯავშნა</button>')+'</div></div>'};
- let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+okm()+tgBox();
+ let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+okm()+tgBox()+pwaCard();
  if(!MY.length)return h+'<p>ჯერ არ გაქვთ ჯავშნები.</p><button class="b" data-a="go" data-v="book">დაჯავშნა</button></section>';
  if(up.length)h+='<h3>მომავალი ჯავშნები</h3>'+up.map(b=>item(b,1)).join('');
  if(ps.length)h+='<h3>წარსული ჯავშნები</h3>'+ps.map(b=>item(b,0)).join('');
@@ -608,7 +624,7 @@ addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s</div>'+pwa()+'</footer>';
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+PWB()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s</div>'+'</footer>'+pwSheet();
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
@@ -618,11 +634,16 @@ function render(){
 let ANIM=null,READY=false,DIP=null;
 const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const IOSD=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const pwa=()=>{if(STANDALONE())return '';if(!DIP&&!IOSD())return '';
- return '<div style="margin-top:8px"><button class="l" data-a="pwa">დააყენეთ ეკრანზე</button></div>'+(S.pwi&&!DIP?'<p class="n" style="margin:4px 0 0;max-width:420px">Safari-ში დააჭირეთ „გაზიარებას“ და აირჩიეთ „საწყის ეკრანზე დამატება“.</p>':'')};
+const DLI=ICO('<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/>');
+const canInstall=()=>!STANDALONE()&&(!!DIP||IOSD());
+const PWB=()=>canInstall()?'<button class="l lb th pw" data-a="pwa" aria-label="აპლიკაციის დაყენება">'+DLI+'</button>':'';
+const PWX=()=>{try{return localStorage.getItem('suzies_pwa_x')==='1'}catch(e){return false}};
+const pwaCard=()=>S.m===DONE&&canInstall()&&!PWX()?'<div class="tgb"><p class="mu">დააყენეთ აპლიკაცია ეკრანზე, რომ ჯავშნები ერთი შეხებით გქონდეთ.</p><div class="r"><button class="b" data-a="pwa">'+DLI+'<span>დაყენება</span></button><button class="b o" data-a="pwl">მოგვიანებით</button></div></div>':'';
+const pwSheet=()=>!S.pws?'':'<div class="sh" role="dialog" aria-modal="true" aria-labelledby="pwt"><div class="shb" data-a="pwx"></div><div class="shc"><h2 id="pwt" style="margin:0">აპლიკაციის დაყენება</h2><p class="mu" style="margin:0">სწრაფი წვდომა ჯავშნებზე ერთი შეხებით, ბრაუზერის გარეშე.</p><ol><li>დააჭირეთ ღილაკს „გაზიარება“ Safari-ში</li><li>აირჩიეთ „საწყის ეკრანზე დამატება“</li><li>დააჭირეთ „დამატება“</li></ol><button class="b" data-a="pwx">დახურვა</button></div></div>';
 const pwaLater=()=>{if(READY&&!ANIM)setTimeout(()=>{if(!ANIM)render()},2200)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;pwaLater()});
-addEventListener('appinstalled',()=>{DIP=null;render()});
+addEventListener('appinstalled',()=>{DIP=null;S.pws=false;render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pws){S.pws=false;render()}});
 const FXE=()=>S.fx?Math.min(Date.now()-S.fx,3000):3000;
 const FXON=()=>FXE()<2400&&!RM();
 const fxc=()=>FXON()?' fx':'';
@@ -667,7 +688,9 @@ async function act(a,v){
  if(a==='theme'){switchTheme(document.querySelector('[data-a=theme]'));return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
  if(a==='tgp'){tgPoll();return}
- if(a==='pwa'){if(DIP){const p=DIP;DIP=null;try{p.prompt();await p.userChoice}catch(e){}render()}else{S.pwi=!S.pwi;render()}return}
+ if(a==='pwa'){if(DIP){const p=DIP;DIP=null;try{p.prompt();await p.userChoice}catch(e){}render()}else{S.pws=true;render()}return}
+ if(a==='pwx'){S.pws=false;render();return}
+ if(a==='pwl'){try{localStorage.setItem('suzies_pwa_x','1')}catch(e){}render();return}
  if(a==='lmenu'){S.lm=!S.lm;render();return}
  if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';TGC=null;try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
