@@ -363,6 +363,15 @@ const X=[
 ['აირჩიეთ „საწყის ეკრანზე დამატება“','Choose “Add to Home Screen”','Выберите «На экран “Домой”»'],
 ['დააჭირეთ „დამატება“','Tap “Add”','Нажмите «Добавить»'],
 ['დახურვა','Close','Закрыть'],
+['ამ ბრაუზერიდან დაყენება შეუძლებელია. გახსენით საიტი სტანდარტულ ბრაუზერში.','You can’t install from this browser. Open the site in your regular browser.','Из этого браузера установить нельзя. Откройте сайт в обычном браузере.'],
+['დააჭირეთ მენიუს ღილაკს (⋯) ან კომპასის ხატულას','Tap the menu button (⋯) or the compass icon','Нажмите кнопку меню (⋯) или значок компаса'],
+['აირჩიეთ „Safari-ში გახსნა“','Choose “Open in Safari”','Выберите «Открыть в Safari»'],
+['დააჭირეთ მენიუს ღილაკს (⋮)','Tap the menu button (⋮)','Нажмите кнопку меню (⋮)'],
+['აირჩიეთ „ბრაუზერში გახსნა“','Choose “Open in browser”','Выберите «Открыть в браузере»'],
+['იქ დააჭირეთ ღილაკს „აპლიკაციის დაყენება“','There, tap the “Install the app” button','Там нажмите кнопку «Установить приложение»'],
+['Chrome-ში გახსნა','Open in Chrome','Открыть в Chrome'],
+['ბმულის კოპირება','Copy link','Скопировать ссылку'],
+['ბმული დაკოპირდა ✓','Link copied ✓','Ссылка скопирована ✓'],
 ['დააყენეთ აპლიკაცია ეკრანზე, რომ ჯავშნები ერთი შეხებით გქონდეთ.','Install the app on your screen to open your bookings in one tap.','Установите приложение на экран, чтобы открывать записи в одно касание.'],
 ['დაყენება','Install','Установить'],
 ['მოგვიანებით','Later','Позже'],['წარსული ჯავშნები','Past bookings','Прошедшие записи'],
@@ -635,11 +644,18 @@ let ANIM=null,READY=false,DIP=null;
 const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const IOSD=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const DLI=ICO('<path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/>');
-const canInstall=()=>!STANDALONE()&&(!!DIP||IOSD());
+const INAPP=()=>{const u=navigator.userAgent;return /FBAN|FBAV|FB_IAB|Instagram|Line\/|Viber|TikTok|musical_ly|Bytedance|Snapchat|Telegram|MicroMessenger|; wv\)/i.test(u)||(IOSD()&&!/Safari\//.test(u))};
+const canInstall=()=>!STANDALONE()&&(!!DIP||IOSD()||INAPP());
+const chromeUrl=()=>'intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end';
+const copyLink=async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}t.remove()}S.pwcp=true;render();setTimeout(()=>{S.pwcp=false;render()},2500)};
 const PWB=()=>canInstall()?'<button class="l lb th pw" data-a="pwa" aria-label="აპლიკაციის დაყენება">'+DLI+'</button>':'';
 const PWX=()=>{try{return localStorage.getItem('suzies_pwa_x')==='1'}catch(e){return false}};
 const pwaCard=()=>S.m===DONE&&canInstall()&&!PWX()?'<div class="tgb"><p class="mu">დააყენეთ აპლიკაცია ეკრანზე, რომ ჯავშნები ერთი შეხებით გქონდეთ.</p><div class="r"><button class="b" data-a="pwa">'+DLI+'<span>დაყენება</span></button><button class="b o" data-a="pwl">მოგვიანებით</button></div></div>':'';
-const pwSheet=()=>!S.pws?'':'<div class="sh" role="dialog" aria-modal="true" aria-labelledby="pwt"><div class="shb" data-a="pwx"></div><div class="shc"><h2 id="pwt" style="margin:0">აპლიკაციის დაყენება</h2><p class="mu" style="margin:0">სწრაფი წვდომა ჯავშნებზე ერთი შეხებით, ბრაუზერის გარეშე.</p><ol><li>დააჭირეთ ღილაკს „გაზიარება“ Safari-ში</li><li>აირჩიეთ „საწყის ეკრანზე დამატება“</li><li>დააჭირეთ „დამატება“</li></ol><button class="b" data-a="pwx">დახურვა</button></div></div>';
+const pwSheet=()=>{if(!S.pws)return '';const ios=IOSD(),app=S.pws==='app';
+ const steps=app?(ios?'<li>დააჭირეთ მენიუს ღილაკს (⋯) ან კომპასის ხატულას</li><li>აირჩიეთ „Safari-ში გახსნა“</li><li>იქ დააჭირეთ ღილაკს „აპლიკაციის დაყენება“</li>':'<li>დააჭირეთ მენიუს ღილაკს (⋮)</li><li>აირჩიეთ „ბრაუზერში გახსნა“</li><li>იქ დააჭირეთ ღილაკს „აპლიკაციის დაყენება“</li>'):'<li>დააჭირეთ ღილაკს „გაზიარება“ Safari-ში</li><li>აირჩიეთ „საწყის ეკრანზე დამატება“</li><li>დააჭირეთ „დამატება“</li>';
+ const intro=app?'ამ ბრაუზერიდან დაყენება შეუძლებელია. გახსენით საიტი სტანდარტულ ბრაუზერში.':'სწრაფი წვდომა ჯავშნებზე ერთი შეხებით, ბრაუზერის გარეშე.';
+ const btns=(app?(ios?'':'<a class="b" href="'+E(chromeUrl())+'">Chrome-ში გახსნა</a>')+'<button class="b o" data-a="pwc">'+(S.pwcp?'ბმული დაკოპირდა ✓':'ბმულის კოპირება')+'</button>':'')+'<button class="b'+(app?' o':'')+'" data-a="pwx">დახურვა</button>';
+ return '<div class="sh" role="dialog" aria-modal="true" aria-labelledby="pwt"><div class="shb" data-a="pwx"></div><div class="shc"><h2 id="pwt" style="margin:0">აპლიკაციის დაყენება</h2><p class="mu" style="margin:0">'+intro+'</p><ol>'+steps+'</ol><div class="r">'+btns+'</div></div></div>'};
 const pwaLater=()=>{if(READY&&!ANIM)setTimeout(()=>{if(!ANIM)render()},2200)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;pwaLater()});
 addEventListener('appinstalled',()=>{DIP=null;S.pws=false;render()});
@@ -688,8 +704,9 @@ async function act(a,v){
  if(a==='theme'){switchTheme(document.querySelector('[data-a=theme]'));return}
  if(a==='nx'||a==='pv'){const st=S.st||1,n=a==='nx'?st+1:st-1;if(n<1||n>4)return;if(a==='nx'&&!(st===1?S.sv.length:st===2?S.d:S.t))return;stepTo(n,a==='nx'?'f':'b',a==='pv'&&S.v==='book'&&HI>0&&(()=>{try{const p=JSON.parse(HS[HI-1]);return p.v==='book'&&p.st===n}catch(e){return false}})());return}
  if(a==='tgp'){tgPoll();return}
- if(a==='pwa'){if(DIP){const p=DIP;DIP=null;try{p.prompt();await p.userChoice}catch(e){}render()}else{S.pws=true;render()}return}
+ if(a==='pwa'){if(DIP){const p=DIP;DIP=null;try{p.prompt();await p.userChoice}catch(e){}render()}else{S.pws=INAPP()?'app':'ios';render()}return}
  if(a==='pwx'){S.pws=false;render();return}
+ if(a==='pwc'){copyLink();return}
  if(a==='pwl'){try{localStorage.setItem('suzies_pwa_x','1')}catch(e){}render();return}
  if(a==='lmenu'){S.lm=!S.lm;render();return}
  if(a==='lang'){S.lm=false;LANG=MOS[v]?v:'ka';TGC=null;try{localStorage.setItem('suzies_lang',LANG)}catch(e){}ANIM='lang';render();return}
