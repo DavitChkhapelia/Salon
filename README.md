@@ -68,7 +68,9 @@ Telegram ──webhook──▶ Edge Function ┘   (verifies phone via Telegram
 ├── index.html                        # The whole client app and admin panel
 ├── manifest.webmanifest              # PWA manifest (client app)
 ├── manifest-admin.webmanifest        # PWA manifest (admin app)
-├── *.png, favicon.*                  # Icons (including maskable and admin variants)
+├── og.png                            # Social preview image
+├── assets/
+│   └── icons/                        # Favicons and app icons (incl. maskable and admin variants)
 └── supabase/
     ├── telegram_notifications.sql    # Tables, triggers, reminders, phone linking
     ├── hours_and_cleanup.sql         # Working hours 10:00–21:00, admin clean-up
