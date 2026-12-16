@@ -330,6 +330,16 @@ a:not(.b){text-underline-offset:3px}
 .pv p,.pv li{line-height:1.65}
 .pv ul{margin:0 0 8px;padding-left:22px;display:grid;gap:6px}
 footer.w .l{display:inline;min-height:0;padding:0}
+/* Количество ногтей для услуги дизайна */
+.svcwrap{display:flex;flex-direction:column;gap:8px;min-width:0}
+.svcwrap>.scd{width:100%;height:100%}
+.nq{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);font-size:13px}
+.nq-label{color:var(--mu);font-weight:500}
+.nq-controls{display:inline-flex;align-items:center;gap:10px}
+.nq-controls button{width:32px;height:32px;border:1px solid var(--bd);border-radius:9px;background:var(--ti);color:var(--tx);font:600 19px/1 sans-serif;cursor:pointer}
+.nq-controls button:disabled{opacity:.4;cursor:not-allowed}
+.nq-count{min-width:16px;text-align:center;font-weight:700;font-size:15px}
+.nq-total{width:100%;color:var(--ac);font-weight:600}
 </style>
 </head>
 <body>
@@ -440,8 +450,10 @@ const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const dur=m=>Math.floor(m/60)+':'+pad(m%60);
 const parseDur=v=>{const m=/^(\d{1,2}):([0-5]\d)$/.exec(String(v).trim());return m?+m[1]*60+ +m[2]:NaN};
 const svcs=ids=>(ids||[]).map(svc);
+const serviceQty=(id,ids=S.sv)=>(ids||[]).filter(x=>String(x)===String(id)).length;
+const isNailDesign=s=>/დიზაინ|design|дизайн/i.test([s&&s[1],s&&s[5],s&&s[6]].join(' '));
 const sname=s=>(S.v!=='adm'&&(LANG==='en'?s[5]:LANG==='ru'?s[6]:''))||s[1];
-const names=ids=>svcs(ids).map(sname).join(', ');
+const names=ids=>{const grouped=new Map();(ids||[]).forEach(id=>{const k=String(id);if(!grouped.has(k))grouped.set(k,{s:svc(id),q:0});grouped.get(k).q++});return [...grouped.values()].map(({s,q})=>sname(s)+(q>1?' ×'+q:'')).join(', ')};
 const sum=(ids,i)=>svcs(ids).reduce((a,s)=>a+(+s[i]||0),0);
 const need=()=>sum(S.sv,4)||60;
 const OPEN=600,CLOSE=1260;
@@ -583,7 +595,16 @@ const sico=s=>{
 };
 const SICD=IP.flower;
 const SCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-const scard=s=>'<button class="c scd'+(S.pk==='sv:'+s[0]&&S.sv.includes(s[0])?' pk':'')+'" data-a="sv" data-v="'+E(s[0])+'" aria-pressed="'+S.sv.includes(s[0])+'"><span class="si">'+ICO(sico(s))+'</span><b>'+E(sname(s))+'</b><span class="sf"><small>'+dur(s[4])+' სთ</small><span class="sp">'+s[2]+' ₾</span></span><span class="ck">'+SCK+'</span></button>';
+const scard=s=>{
+ const id=s[0],design=isNailDesign(s),q=serviceQty(id),selected=q>0,qty=design&&selected?q:1;
+ const price=(+s[2]||0)*qty,minutes=(+s[4]||0)*qty;
+ const unit=LANG==='en'?'per nail':LANG==='ru'?'за ноготь':'ერთ ფრჩხილზე';
+ const label=LANG==='en'?'Number of nails':LANG==='ru'?'Количество ногтей':'ფრჩხილების რაოდენობა';
+ const totalLabel=LANG==='en'?'Total':LANG==='ru'?'Итого':'სულ';
+ const controls=design&&selected?'<div class="nq"><span class="nq-label">'+label+'</span><div class="nq-controls"><button type="button" data-a="sq-" data-v="'+E(id)+'" aria-label="−"'+(qty<=1?' disabled':'')+'>−</button><span class="nq-count">'+qty+'</span><button type="button" data-a="sq+" data-v="'+E(id)+'" aria-label="+"'+(qty>=10?' disabled':'')+'>+</button></div><span class="nq-total">'+s[2]+' ₾ × '+qty+' = '+price+' ₾ · '+totalLabel+'</span></div>':'';
+ const priceText=design?(selected?price+' ₾':s[2]+' ₾ / '+unit):s[2]+' ₾';
+ return '<div class="svcwrap"><button class="c scd'+(S.pk==='sv:'+id&&selected?' pk':'')+'" data-a="sv" data-v="'+E(id)+'" aria-pressed="'+selected+'"><span class="si">'+ICO(sico(s))+'</span><b>'+E(sname(s))+'</b><span class="sf"><small>'+dur(minutes)+' სთ</small><span class="sp">'+priceText+'</span></span><span class="ck">'+SCK+'</span></button>'+controls+'</div>';
+};
 let VK=null;
 const stp=()=>{const cur=S.st||1,pc=S.pc||1,N=['მომსახურება','თარიღი','დრო','დადასტურება'];S.pc=cur;
  return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span><b>'+N[cur-1]+'</b></div></div>'};
@@ -729,6 +750,14 @@ async function act(a,v){
  if(S.busy)return;S.busy=1;S.pk=(a==='sv'||a==='d'||a==='t')?a+':'+v:null;S.e='';S.be='';S.se='';if(a!=='nsave')S.ns='';
  try{
  if(a==='sv'){S.sv=S.sv.includes(v)?S.sv.filter(x=>x!==v):[...S.sv,v];if(S.t&&!fits(S.d,S.t))S.t=null}
+ else if(a==='sq+'||a==='sq-'){
+  const s=svc(v),q=serviceQty(v);
+  if(isNailDesign(s)){
+   if(a==='sq+'&&q>=1&&q<10)S.sv.push(v);
+   else if(a==='sq-'&&q>1){const i=S.sv.lastIndexOf(v);if(i>=0)S.sv.splice(i,1)}
+   if(S.t&&!fits(S.d,S.t))S.t=null;
+  }
+ }
  else if(a==='d'){S.d=v;if(S.t&&!fits(v,S.t))S.t=null;if(S.v==='book')setTimeout(()=>{if((S.st||1)===2&&S.d===v)stepTo(3,'f')},420)}
  else if(a==='t'){S.t=v;if(S.v==='book')setTimeout(()=>{if((S.st||1)===3&&S.t===v)stepTo(4,'f')},420)}
  else if(a==='go'){S.v=v;S.m='';S.cx=null;scrollTo(0,0);if(v==='mine')await loadMy();else if(v==='book')await loadBusy();else if(ADM)await loadAll()}
