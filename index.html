@@ -423,7 +423,17 @@ const X=[
 ['შეიყვანეთ სახელი.','Please enter your name.','Введите имя.'],
 ['შეიყვანეთ სწორი ნომერი, მაგალითად 5XX XX XX XX.','Please enter a valid number, e.g. 5XX XX XX XX.','Введите корректный номер, например 5XX XX XX XX.'],
 ['დავით თავხელიძის ქ. 1 თბილისი','1 Davit Tavkhelidze St., Tbilisi','ул. Давида Тавхелидзе, 1, Тбилиси'],['სამშაბათი–კვირა, 10:00–21:00','Tuesday–Sunday, 10:00–21:00','Вторник–воскресенье, 10:00–21:00'],
-['უკან','Back','Назад'],['აირჩიეთ მომსახურება','Choose services','Выберите услуги'],['აირჩიეთ თარიღი','Choose a date','Выберите дату'],['აირჩიეთ დრო','Choose a time','Выберите время'],['შემდეგ','Next','Далее'],['სულ','Total','Итого'],['გელოდებით!','See you soon!','Ждём вас!'],['ჯავშნის ნაბიჯები','Booking steps','Шаги записи'],['მომსახურება','Service','Услуга'],['ოსტატი','Specialist','Мастер'],['თარიღი','Date','Дата'],['დრო','Time','Время'],['დადასტურება','Confirmation','Подтверждение'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд'],['ფრჩხილების რაოდენობა','Number of nails','Количество ногтей'],['/ ფრჩხილი','/ nail','/ ноготь'],['ნაკლები','Fewer','Меньше'],['მეტი','More','Больше']];
+['უკან','Back','Назад'],['აირჩიეთ მომსახურება','Choose services','Выберите услуги'],['აირჩიეთ თარიღი','Choose a date','Выберите дату'],['აირჩიეთ დრო','Choose a time','Выберите время'],['შემდეგ','Next','Далее'],['სულ','Total','Итого'],['გელოდებით!','See you soon!','Ждём вас!'],['ჯავშნის ნაბიჯები','Booking steps','Шаги записи'],['მომსახურება','Service','Услуга'],['ოსტატი','Specialist','Мастер'],['თარიღი','Date','Дата'],['დრო','Time','Время'],['დადასტურება','Confirmation','Подтверждение'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд'],['ფრჩხილების რაოდენობა','Number of nails','Количество ногтей'],['/ ფრჩხილი','/ nail','/ ноготь'],['ნაკლები','Fewer','Меньше'],['მეტი','More','Больше'],
+['ჯავშნების ნახვა ნომრით','Show my bookings by number','Показать записи по номеру'],
+['შეიყვანეთ ნომერი, რომლითაც დაჯავშნეთ. თუ ის Telegram-თან არის დაკავშირებული, კოდს იქ გამოგიგზავნით.','Enter the number you booked with. If it is connected to Telegram, we will send a code there.','Введите номер, с которого записывались. Если он подключён к Telegram, мы пришлём туда код.'],
+['კოდის გაგზავნა','Send code','Отправить код'],
+['თუ ეს ნომერი Telegram-თან არის დაკავშირებული, კოდი გამოგზავნილია (მოქმედებს 10 წუთი). კოდი ვერ მიიღეთ? დაგვირეკეთ.','If this number is connected to Telegram, a code has been sent (valid for 10 minutes). Didn’t get it? Give us a call.','Если номер подключён к Telegram, код отправлен (действует 10 минут). Не пришёл? Позвоните нам.'],
+['კოდი Telegram-იდან','Code from Telegram','Код из Telegram'],
+['კოდის შემოწმება','Check code','Проверить код'],
+['შეიყვანეთ 6-ნიშნა კოდი.','Enter the 6-digit code.','Введите 6-значный код.'],
+['კოდი არასწორია ან ვადა გაუვიდა.','The code is wrong or has expired.','Код неверный или истёк.'],
+['ძალიან ბევრი მცდელობა, სცადეთ მოგვიანებით.','Too many attempts, please try later.','Слишком много попыток, попробуйте позже.'],
+['ნომერი დადასტურებულია, ჯავშნები ნაჩვენებია.','Number confirmed, your bookings are shown.','Номер подтверждён, записи показаны.']];
 const P=[['ნაბიჯი','Step','Шаг'],[' სთ',' h',' ч'],['სუზი ფიფია','Suzie Pipia','Сузи Пипия']];
 const TR=new Map(X.map(r=>[r[0],r])),PM=new Map(P.map(r=>[r[0],r])),PR=new RegExp(P.map(r=>r[0]).sort((a,b)=>b.length-a.length).map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function trDom(root,l){const i=l==='en'?1:2,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);
@@ -460,7 +470,7 @@ const SB=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let TK;try{TK=localStorage.getItem('suzies_tk');if(!TK){TK=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('suzies_tk',TK)}}catch(e){}
 TK=TK||crypto.randomUUID()+crypto.randomUUID();
 let BUSY=new Map(),MY=[],ALL=[],BL=[],NT={},ADM=false;
-const S={sp:'m',q:'',qp:0,rs:null,rd:null,rt:null,ns:'',v:'book',nm:'',ph:'',sv:[],nq:{},d:null,t:null,em:'',pw:'',e:'',m:'',cx:null,f:null,sx:0,busy:0,bd:'',bf:10,bt:20,bn:'',be:'',se:'',at:'up',dx:null,nsn:'',nse:'',nsr:'',nsp:'',nsd:'1:00',cn:false};
+const S={sp:'m',q:'',qp:0,rs:null,rd:null,rt:null,ns:'',v:'book',nm:'',ph:'',sv:[],nq:{},d:null,t:null,em:'',pw:'',e:'',m:'',cx:null,f:null,sx:0,busy:0,bd:'',bf:10,bt:20,bn:'',be:'',se:'',at:'up',dx:null,lgs:0,lgp:'',lgc:'',lge:'',nsn:'',nse:'',nsr:'',nsp:'',nsd:'1:00',cn:false};
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
 const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const dur=m=>Math.floor(m/60)+':'+pad(m%60);
@@ -660,10 +670,18 @@ const tgBox=()=>{
  const bt=TGC?'<a class="b" data-a="tgp" href="https://t.me/'+TG_BOT+'?start='+TGC+'" target="_blank" rel="noopener">'+TGI+'<span>შეტყობინებები Telegram-ში</span></a>':'<button class="b" disabled>'+TGI+'<span>შეტყობინებები Telegram-ში</span></button>';
  return '<div class="tgb"><p class="mu">მიიღეთ დადასტურება და შეხსენება ვიზიტამდე 2 საათით ადრე. ბოტში ნომრის დადასტურების შემდეგ ამ მოწყობილობაზე გამოჩნდება თქვენი ყველა ჯავშანი.</p>'+bt+'</div>';
 };
+const loginBox=()=>{
+ if(!TGON()||TGL)return '';
+ const st=S.lgs||0,er=S.lge?'<p class="e" role="alert">'+E(S.lge)+'</p>':'';
+ if(!st)return '<div class="tgb"><button class="l" data-a="lgo">ჯავშნების ნახვა ნომრით</button></div>';
+ const f=st===1
+  ?'<p class="mu">შეიყვანეთ ნომერი, რომლითაც დაჯავშნეთ. თუ ის Telegram-თან არის დაკავშირებული, კოდს იქ გამოგიგზავნით.</p><div style="width:100%"><label for="lgp">ტელეფონის ნომერი</label><input id="lgp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+995 5XX XX XX XX" data-in="lgp" data-enter="lsend" value="'+E(S.lgp||'')+'"></div>'+er+'<div class="r"><button class="b" data-a="lsend">კოდის გაგზავნა</button><button class="b o" data-a="lx">გაუქმება</button></div>'
+  :'<p class="mu">თუ ეს ნომერი Telegram-თან არის დაკავშირებული, კოდი გამოგზავნილია (მოქმედებს 10 წუთი). კოდი ვერ მიიღეთ? დაგვირეკეთ.</p><div style="width:100%"><label for="lgc">კოდი Telegram-იდან</label><input id="lgc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-in="lgc" data-enter="lver" value="'+E(S.lgc||'')+'"></div>'+er+'<div class="r"><button class="b" data-a="lver">კოდის შემოწმება</button><button class="b o" data-a="lx">გაუქმება</button></div>';
+ return '<div class="tgb">'+f+'</div>'};
 function mine(){
  const now=new Date(),up=MY.filter(b=>when(b.d,b.t)>now),ps=MY.filter(b=>when(b.d,b.t)<=now).reverse();
  const item=(b,u)=>{return '<div class="k"><div><div class="t">'+E(names(b.s,b.q))+'</div><div class="mu" style="margin:0">'+E(full(b.d))+', '+E(span(b.t,b.m))+'<br>'+MASTER+', '+sum(b.s,2,b.q)+' ₾</div></div><div class="r2"><span class="p'+(u?'':' pp')+'">'+(u?'დადასტურებულია':'დასრულებულია')+'</span>'+(u?cxb(b.id):'<button class="b o" data-a="again" data-v="'+E(b.s.map(id=>id+(qOf(b.q,id)>1?':'+qOf(b.q,id):'')).join(','))+'">ხელახლა დაჯავშნა</button>')+'</div></div>'};
- let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+okm()+tgBox()+pwaCard();
+ let h='<section class="w"><h1>ჩემი ჯავშნები</h1>'+okm()+tgBox()+loginBox()+pwaCard();
  if(!MY.length)return h+'<p>ჯერ არ გაქვთ ჯავშნები.</p><button class="b" data-a="go" data-v="book">დაჯავშნა</button></section>';
  if(up.length)h+='<h3>მომავალი ჯავშნები</h3>'+up.map(b=>item(b,1)).join('');
  if(ps.length)h+='<h3>წარსული ჯავშნები</h3>'+ps.map(b=>item(b,0)).join('');
@@ -777,6 +795,25 @@ async function act(a,v){
    if(r.error){S.e=/slot_taken|duplicate|exclusion/.test(r.error.message)?'ეს დრო უკვე დაკავებულია, აირჩიეთ სხვა.':'ვერ მოხერხდა, სცადეთ თავიდან.';await loadBusy();if(!adm&&/slot_taken|duplicate|exclusion/.test(r.error.message)){S.t=null;S.st=3}}
    else{S.m=adm?'ჯავშანი დაემატა.':'ჯავშანი დადასტურებულია!';if(!adm){S.fx=Date.now();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(adm)S.at='up';S.sv=[];S.nq={};S.d=S.t=null;S.nm='';S.ph='';S.cn=false;S.st=1;await loadBusy();if(adm)await loadAll();else{await loadMy();S.v='mine'}scrollTo(0,0)}
   }
+ }
+ else if(a==='lgo'){S.lgs=1;S.lge='';S.f='lgp'}
+ else if(a==='lx'){S.lgs=0;S.lge='';S.lgc=''}
+ else if(a==='lsend'){
+  const n=norm(S.lgp||'');
+  if(!n)S.lge='შეიყვანეთ სწორი ნომერი, მაგალითად 5XX XX XX XX.';
+  else{const r=await SB.rpc('request_login_code',{p_phone:n,p_token:TK,p_lang:LANG});
+   if(r.error)S.lge='ვერ მოხერხდა, სცადეთ თავიდან.';
+   else if(r.data==='wait')S.lge='ძალიან ბევრი მცდელობა, სცადეთ მოგვიანებით.';
+   else{S.lgs=2;S.lgc='';S.f='lgc'}}
+ }
+ else if(a==='lver'){
+  const n=norm(S.lgp||''),c=(S.lgc||'').trim();
+  if(!/^\d{6}$/.test(c)||!n)S.lge='შეიყვანეთ 6-ნიშნა კოდი.';
+  else{const r=await SB.rpc('verify_login_code',{p_phone:n,p_code:c,p_token:TK});
+   if(r.error)S.lge='ვერ მოხერხდა, სცადეთ თავიდან.';
+   else if(r.data==='ok'){S.lgs=0;S.lgc='';S.lgp='';S.lge='';await loadTg();await loadMy();S.m='ნომერი დადასტურებულია, ჯავშნები ნაჩვენებია.'}
+   else if(r.data==='locked')S.lge='ძალიან ბევრი მცდელობა, სცადეთ მოგვიანებით.';
+   else S.lge='კოდი არასწორია ან ვადა გაუვიდა.'}
  }
  else if(a==='cx')S.cx=v;
  else if(a==='cxn')S.cx=null;
