@@ -357,9 +357,9 @@ footer.w .l{display:inline;min-height:0;padding:0}
 .wb~footer{padding-bottom:130px}
 }
 /* ---- logo as a button ---- */
-.lg{display:inline-flex;align-items:center;padding:2px 18px 4px;border:1px solid var(--bd);border-radius:999px;background:var(--ti);line-height:1.2}
+.lg{display:inline-flex;align-items:center;padding:2px 18px 4px;border:1px solid var(--bd);border-radius:999px;background:none;line-height:1.2}
 @media (hover:hover){.lg:hover{border-color:var(--ac);color:var(--ac)}}
-@media (prefers-reduced-motion:no-preference){.lg{transition:background-color .15s,border-color .15s,color .15s,transform .15s}.lg:active{transform:scale(.95);background:var(--bd)}}
+@media (prefers-reduced-motion:no-preference){.lg{transition:background-color .15s,border-color .15s,color .15s,transform .15s}.lg:active{transform:scale(.95)}}
 </style>
 </head>
 <body>
@@ -382,8 +382,7 @@ function useLang(l){MO.splice(0,12,...MOS[l]);WD.splice(0,7,...WDS[l]);WH.splice
 /* [ka, en, ru]: X = whole text node, P = phrase inside a text node */
 const X=[
 ['დარეკვა','Call','Позвонить'],['ჩემი ჯავშნები','My bookings','Мои записи'],
-['დაჯავშნეთ ვიზიტი ერთ წუთში','Book your visit in a minute','Запишитесь за одну минуту'],
-['აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.','Choose a service and a time, then confirm with your phone number.','Выберите услугу и время, затем подтвердите номером телефона.'],
+['ვიზიტის დაჯავშნა','Book a visit','Запись на визит'],
 ['1. მომსახურება','1. Service','1. Услуга'],['შეგიძლიათ აირჩიოთ რამდენიმე.','You can choose several.','Можно выбрать несколько.'],
 ['2. ოსტატი','2. Specialist','2. Мастер'],['მანიკურის ოსტატი','Manicure specialist','Мастер маникюра'],
 ['3. თარიღი','3. Date','3. Дата'],['4. დრო','4. Time','4. Время'],['5. დადასტურება','5. Confirmation','5. Подтверждение'],
@@ -640,7 +639,7 @@ const scard=s=>{
  return '<div class="scw">'+card+(on?'<div class="qt" role="group" aria-label="ფრჩხილების რაოდენობა"><span class="ql">ფრჩხილების რაოდენობა</span><div class="qc"><button class="qb" id="qm_'+E(s[0])+'" data-a="qm" data-v="'+E(s[0])+'" aria-label="ნაკლები"'+(n<=1?' disabled':'')+'>−</button><output aria-live="polite">'+n+'</output><button class="qb" id="qp_'+E(s[0])+'" data-a="qp" data-v="'+E(s[0])+'" aria-label="მეტი"'+(n>=mq?' disabled':'')+'>+</button></div></div>':'')+'</div>'};
 let VK=null;
 const stp=()=>{const cur=S.st||1,pc=S.pc||1,N=['მომსახურება','თარიღი','დრო','დადასტურება'];S.pc=cur;
- return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span><b>'+N[cur-1]+'</b></div></div>'};
+ return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span></div></div>'};
 const WT=['აირჩიეთ მომსახურება','აირჩიეთ თარიღი','აირჩიეთ დრო','დადასტურება'];
 let MV=0;
 async function stepTo(n,dir,via){if(MV)return;MV=1;const el=document.querySelector('.wz');
@@ -659,11 +658,11 @@ function wiz(){
  else b='<dl class="sm"><div><dt>მომსახურება</dt><dd>'+E(names(S.sv,S.nq))+'</dd></div><div><dt>თარიღი</dt><dd>'+E(full(S.d))+'</dd></div><div><dt>დრო</dt><dd>'+E(span(S.t,need()))+'</dd></div><div><dt>ოსტატი</dt><dd>'+MASTER+'</dd></div><div><dt>სულ</dt><dd>'+sum(S.sv,2,S.nq)+' ₾</dd></div></dl><div class="cf" style="display:grid;gap:16px">'+fnm()+fph()+cons()+'</div>'+err();
  const tot=S.sv.length?'<span>სულ</span><b>'+sum(S.sv,2,S.nq)+' ₾ · '+dur(need())+' სთ</b>':'<span>აირჩიეთ მომსახურება</span>';
  const nx=st<4?'<button class="b" data-a="nx"'+(ok[st-1]?'':' disabled')+'><span>შემდეგ</span><span aria-hidden="true">→</span></button>':'<button class="b" data-a="book"'+(ok[2]?'':' disabled')+'>დაჯავშნა</button>';
- return '<section class="w wzs">'+(st===1?'<h1>დაჯავშნეთ ვიზიტი ერთ წუთში</h1><p class="mu">აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.</p>'+info():'')+stp()+'<div class="card wz'+(S.dir?' in-'+S.dir:'')+'"'+(READY?'':' aria-busy="true"')+'><h2 class="wh">'+WT[st-1]+'</h2>'+b+'</div></section><div class="wb"><div><div class="ws">'+tot+'</div><div class="wr">'+(st>1?'<button class="b o" data-a="pv"><span aria-hidden="true">←</span><span>უკან</span></button>':'')+nx+'</div></div></div>'}
+ return '<section class="w wzs">'+(st===1?'<h1>ვიზიტის დაჯავშნა</h1>'+info():'')+stp()+'<div class="card wz'+(S.dir?' in-'+S.dir:'')+'"'+(READY?'':' aria-busy="true"')+'><h2 class="wh">'+WT[st-1]+'</h2>'+b+'</div></section><div class="wb"><div><div class="ws">'+tot+'</div><div class="wr">'+(st>1?'<button class="b o" data-a="pv"><span aria-hidden="true">←</span><span>უკან</span></button>':'')+nx+'</div></div></div>'}
 function book(adm){
  if(!adm)return wiz();
  const ds=days(),ready=S.sv.length&&S.d&&S.t;
- let h='<section class="w">'+(adm?'<h1>ახალი ჯავშანი</h1>'+(S.m?'<p class="ok" role="status">'+E(S.m)+'</p>':'')+'<p class="mu">ადმინისტრატორის რეჟიმი: ჩაწერეთ კლიენტი ხელით.</p>':'<h1>დაჯავშნეთ ვიზიტი ერთ წუთში</h1><p class="mu">აირჩიეთ მომსახურება და დრო, შემდეგ დაადასტურეთ ტელეფონის ნომრით.</p>')+(adm?'':stp())+'<div class="card">';
+ let h='<section class="w">'+(adm?'<h1>ახალი ჯავშანი</h1>'+(S.m?'<p class="ok" role="status">'+E(S.m)+'</p>':'')+'<p class="mu">ადმინისტრატორის რეჟიმი: ჩაწერეთ კლიენტი ხელით.</p>':'<h1>ვიზიტის დაჯავშნა</h1>')+(adm?'':stp())+'<div class="card">';
  h+='<div><h2>1. მომსახურება</h2><p class="n" style="margin:0 0 10px">შეგიძლიათ აირჩიოთ რამდენიმე.</p><div class="g sg">'+SV.filter(s=>s[3]).map(scard).join('')+'</div></div>';
  h+='<div><h2>2. ოსტატი</h2><div class="g"><div class="c" style="border:2px solid var(--ac);background:var(--ti);cursor:default"><b>'+MASTER+'</b><small>მანიკურის ოსტატი</small></div></div></div>';
  h+='<div class="full"><h2>3. თარიღი</h2><div class="sw"><button class="ar" data-a="sl" data-v="-1" aria-label="უკან">‹</button><div class="g sc" id="sc">'+ds.map(k=>{const d=parse(k);return chip('d',k,WH[d.getDay()],d.getDate()+' '+MO[d.getMonth()].slice(0,3),S.d===k,!starts(k).length)}).join('')+'</div><button class="ar" data-a="sl" data-v="1" aria-label="წინ">›</button></div></div>';
