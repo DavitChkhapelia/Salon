@@ -490,7 +490,7 @@ const OPEN=600,CLOSE=1260;
 const starts=k=>{const n=need(),iv=BUSY.get(k)||[],c=new Set();for(let m=OPEN;m<CLOSE;m+=30)c.add(m);return [...c].filter(m=>m>=OPEN&&m+n<=CLOSE&&!iv.some(x=>m<x[1]&&m+n>x[0])&&!past(k,hm(m))).sort((a,b)=>a-b)};
 const fits=(k,t)=>starts(k).includes(mins(t));
 const span=(t,n)=>t+'–'+hm(mins(t)+n);
-const nz=b=>({id:b.id,n:b.name,p:b.phone,s:b.services||[],q:b.qty||{},m:b.minutes||60,d:b.d,t:String(b.t).slice(0,5)});
+const nz=b=>{const s=[],q=Object.assign({},b.qty||{});(b.services||[]).forEach(id=>{if(s.includes(id))q[id]=(+q[id]||1)+1;else s.push(id)});return {id:b.id,n:b.name,p:b.phone,s:s,q:q,m:b.minutes||60,d:b.d,t:String(b.t).slice(0,5)}};
 async function loadBusy(){const r=await SB.rpc('busy_slots');BUSY=new Map();(r.data||[]).forEach(x=>{const a=BUSY.get(x.slot_date)||[];a.push([mins(String(x.t_start)),mins(String(x.t_end))]);BUSY.set(x.slot_date,a)})}
 async function loadSV(){const r=await SB.from('services').select('*').order('sort').order('created_at');if(!r.error&&r.data&&r.data.length)SV=r.data.map(s=>[s.id,s.name,s.price,s.active,s.duration_min||60,s.name_en||'',s.name_ru||'',s.max_qty||1])}
 async function loadMy(){const r=await SB.rpc('my_bookings',{p_token:TK});MY=(r.data||[]).map(nz)}
