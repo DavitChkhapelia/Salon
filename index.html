@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Suzie’s">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="აირჩიეთ მომსახურება და დრო, დაჯავშნეთ ვიზიტი ერთ წუთში.">
+<meta name="description" content="აირჩიეთ მომსახურება და დრო და დაჯავშნეთ ვიზიტი.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suzie’s — ონლაინ ჯავშანი">
-<meta property="og:description" content="აირჩიეთ მომსახურება და დრო, დაჯავშნეთ ვიზიტი ერთ წუთში.">
+<meta property="og:description" content="აირჩიეთ მომსახურება და დრო და დაჯავშნეთ ვიზიტი.">
 <meta property="og:url" content="https://salon.suzies.workers.dev/">
 <meta property="og:image" content="https://salon.suzies.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -410,7 +410,7 @@ const WDS={ka:WDK,en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday
 const WHS={ka:WDK.map(x=>x.slice(0,3)),en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ru:['Вс','Пн','Вт','Ср','Чт','Пт','Сб']};
 const MO=[...MOK],WD=[...WDK],WH=WDK.map(x=>x.slice(0,3));
 const TI={ka:'Suzie’s — ჯავშანი',en:'Suzie’s — Booking',ru:'Suzie’s — Запись'};
-const DS={ka:'აირჩიეთ მომსახურება და დრო, დაჯავშნეთ ვიზიტი ერთ წუთში.',en:'Choose a service and a time and book your visit in a minute.',ru:'Выберите услугу и время и запишитесь за одну минуту.'};
+const DS={ka:'აირჩიეთ მომსახურება და დრო და დაჯავშნეთ ვიზიტი.',en:'Choose a service and a time and book your visit.',ru:'Выберите услугу и время и запишитесь на визит.'};
 let LANG='ka';try{LANG=localStorage.getItem('suzies_lang')||'ka'}catch(e){}
 if(!MOS[LANG])LANG='ka';
 function useLang(l){MO.splice(0,12,...MOS[l]);WD.splice(0,7,...WDS[l]);WH.splice(0,7,...WHS[l]);document.documentElement.lang=l;document.title=TI[l];const m=document.querySelector('meta[name=description]');if(m)m.content=DS[l]}
@@ -472,7 +472,8 @@ const X=[
 ['კოდი არასწორია ან ვადა გაუვიდა.','The code is wrong or has expired.','Код неверный или истёк.'],
 ['ძალიან ბევრი მცდელობა, სცადეთ მოგვიანებით.','Too many attempts, please try later.','Слишком много попыток, попробуйте позже.'],
 ['ნომერი დადასტურებულია, ჯავშნები ნაჩვენებია.','Number confirmed, your bookings are shown.','Номер подтверждён, записи показаны.'],
-['Suzie’s — მთავარ გვერდზე','Suzie’s — home page','Suzie’s — на главную']];
+['Suzie’s — მთავარ გვერდზე','Suzie’s — home page','Suzie’s — на главную'],
+['ერთდროულად მაქსიმუმ 3 აქტიური ჯავშანი შეიძლება. გააუქმეთ ერთ-ერთი ან დაგვირეკეთ.','You can have at most 3 active bookings at a time. Cancel one or give us a call.','Одновременно можно иметь не более 3 активных записей. Отмените одну или позвоните нам.']];
 const P=[['ნაბიჯი','Step','Шаг'],[' სთ',' h',' ч'],['სუზი ფიფია','Suzie Pipia','Сузи Пипия']];
 const TR=new Map(X.map(r=>[r[0],r])),PM=new Map(P.map(r=>[r[0],r])),PR=new RegExp(P.map(r=>r[0]).sort((a,b)=>b.length-a.length).map(q=>q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 function trDom(root,l){const i=l==='en'?1:2,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())ns.push(n);
@@ -837,7 +838,7 @@ async function act(a,v){
   else if(!adm&&!S.cn)S.e='დაადასტურეთ თანხმობა მონაცემთა დამუშავებაზე.';
   else{
    const r=adm?await SB.from('bookings').insert({name:S.nm.trim(),phone:n,services:S.sv,qty:qobj(),minutes:need(),d:S.d,t:S.t}):await SB.rpc('create_booking',{p_name:S.nm.trim(),p_phone:n,p_services:S.sv,p_qty:qobj(),p_date:S.d,p_time:S.t,p_token:TK,p_lang:LANG,p_consent:true});
-   if(r.error){S.e=/slot_taken|duplicate|exclusion/.test(r.error.message)?'ეს დრო უკვე დაკავებულია, აირჩიეთ სხვა.':'ვერ მოხერხდა, სცადეთ თავიდან.';await loadBusy();if(!adm&&/slot_taken|duplicate|exclusion/.test(r.error.message)){S.t=null;S.st=3}}
+   if(r.error){S.e=/slot_taken|duplicate|exclusion/.test(r.error.message)?'ეს დრო უკვე დაკავებულია, აირჩიეთ სხვა.':/too_many/.test(r.error.message)?'ერთდროულად მაქსიმუმ 3 აქტიური ჯავშანი შეიძლება. გააუქმეთ ერთ-ერთი ან დაგვირეკეთ.':'ვერ მოხერხდა, სცადეთ თავიდან.';await loadBusy();if(!adm&&/slot_taken|duplicate|exclusion/.test(r.error.message)){S.t=null;S.st=3}}
    else{S.m=adm?'ჯავშანი დაემატა.':'ჯავშანი დადასტურებულია!';if(!adm){S.fx=Date.now();try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}if(adm)S.at='up';S.sv=[];S.nq={};S.d=S.t=null;S.nm='';S.ph='';S.cn=false;S.st=1;await loadBusy();if(adm)await loadAll();else{await loadMy();S.v='mine'}scrollTo(0,0)}
   }
  }
