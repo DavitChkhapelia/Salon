@@ -360,6 +360,41 @@ footer.w .l{display:inline;min-height:0;padding:0}
 .lg{display:inline-flex;align-items:center;padding:2px 18px 4px;border:1px solid var(--bd);border-radius:999px;background:none;line-height:1.2}
 @media (hover:hover){.lg:hover{border-color:var(--ac);color:var(--ac)}}
 @media (prefers-reduced-motion:no-preference){.lg{transition:background-color .15s,border-color .15s,color .15s,transform .15s}.lg:active{transform:scale(.95)}}
+/* ---- mobile: calmer header, smaller type ---- */
+.hc{display:flex;align-items:center;gap:6px 14px;margin-left:auto}
+.hd nav{margin-left:0}
+@media (max-width:640px){
+body{font-size:14px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:12px}
+.lg{font-size:20px;padding:2px 14px 4px}
+.hc{gap:6px}
+.hc .lcur{min-height:44px}
+.hc .th{width:44px;height:44px;min-width:44px;padding:0;border:1px solid var(--bd);border-radius:50%}
+.hd nav{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:stretch}
+.hd nav>*{flex:1 1 calc(50% - 4px);justify-content:center}
+.hd nav>.l{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;min-height:44px;padding:6px 12px}
+.hd nav>.l:hover{border-color:var(--ac)}
+h1{font-size:22px}
+h2{font-size:15px}
+h3{font-size:19px}
+.wh{font-size:20px}
+.mu{font-size:14px}
+.n,.c small,.stl,footer{font-size:13px}
+label{font-size:13px}
+.c{font-size:14px}
+.b{font-size:14px}
+.t{font-size:16px}
+.scd b{font-size:14px}
+.scd .sp{font-size:15px}
+.scd small{font-size:12px}
+.done b{font-size:20px}
+.ws b{font-size:15px}
+.ws{font-size:13px}
+.inf{gap:6px;margin:-4px 0 14px}
+.inf>*{font-size:13px;padding:4px 12px 4px 8px}
+.stp{padding:6px 0 8px;margin-bottom:8px}
+.cn label{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -710,7 +745,7 @@ addEventListener('popstate',async e=>{const n=e.state;if(!n)return;
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book" aria-label="Suzie’s — მთავარ გვერდზე">Suzie<span class="ap">’</span>s</button><nav>'+(S.v==='adm'?'':LS())+TS()+PWB()+'<a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='priv'?priv():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s · <button class="l" data-a="go" data-v="priv">კონფიდენციალურობა</button></div>'+'</footer>'+pwSheet();
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book" aria-label="Suzie’s — მთავარ გვერდზე">Suzie<span class="ap">’</span>s</button><div class="hc">'+(S.v==='adm'?'':LS())+TS()+PWB()+'</div><nav><a class="b" href="tel:+995579152215">დარეკვა<span class="dn">+995 579 15 22 15</span></a><button class="l" data-a="go" data-v="mine">ჩემი ჯავშნები</button>'+(ADM?'<button class="l" data-a="go" data-v="adm">ადმინი</button><button class="l" data-a="aout">გასვლა</button>':'')+'</nav></header>'+(S.v==='mine'?mine():S.v==='priv'?priv():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s · <button class="l" data-a="go" data-v="priv">კონფიდენციალურობა</button></div>'+'</footer>'+pwSheet();
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
