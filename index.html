@@ -814,7 +814,7 @@ function navB(){
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
- const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="go" data-v="book" aria-label="Suzie’s — მთავარ გვერდზე">Suzie<span class="ap">’</span>s</button><div class="hc">'+(S.v==='adm'?'':HDI()+LS())+TS()+PWB()+'</div><nav'+(S.v==='adm'?' class="na"':'')+'>'+navB()+'</nav></header>'+(S.v==='mine'?mine():S.v==='priv'?priv():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s · <button class="l" data-a="go" data-v="priv">კონფიდენციალურობა</button></div>'+'</footer>'+pwSheet();
+ const L=S.v==='adm'?'ka':LANG;useLang(L);paintTheme();document.getElementById('app').innerHTML='<header class="w hd"><button class="lg" data-a="home" aria-label="Suzie’s — მთავარ გვერდზე">Suzie<span class="ap">’</span>s</button><div class="hc">'+(S.v==='adm'?'':HDI()+LS())+TS()+PWB()+'</div><nav'+(S.v==='adm'?' class="na"':'')+'>'+navB()+'</nav></header>'+(S.v==='mine'?mine():S.v==='priv'?priv():S.v==='adm'?(ADM?admin():alogin()):book())+'<footer class="w"><div>© Suzie<span class="ap">’</span>s · <button class="l" data-a="go" data-v="priv">კონფიდენციალურობა</button></div>'+'</footer>'+pwSheet();
  if(L!=='ka')trDom(document.getElementById('app'),L);
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
@@ -898,6 +898,7 @@ async function act(a,v){
  else if(a==='d'){S.d=v;if(S.t&&!fits(v,S.t))S.t=null;if(S.v==='book')setTimeout(()=>{if((S.st||1)===2&&S.d===v)stepTo(3,'f')},420)}
  else if(a==='t'){S.t=v;if(S.v==='book')setTimeout(()=>{if((S.st||1)===3&&S.t===v)stepTo(4,'f')},420)}
  else if(a==='go'){S.v=v;S.m='';S.cx=null;scrollTo(0,0);if(v==='mine')await loadMy();else if(v==='book')await loadBusy();else if(ADM)await loadAll()}
+ else if(a==='home'){S.sv=[];S.nq={};S.d=S.t=null;S.nm='';S.ph='';S.cn=false;S.st=1;S.v='book';S.m='';S.cx=null;scrollTo(0,0);await loadBusy()}
  else if(a==='book'||a==='aadd'){
   const n=norm(S.ph),adm=a==='aadd';
   if(!(S.sv.length&&S.d&&S.t))S.e='აირჩიეთ მომსახურება, თარიღი და დრო.';
