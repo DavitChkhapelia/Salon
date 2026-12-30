@@ -25,11 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--gd:#C9A66B;--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;color-scheme:dark}
+:root{--gd:#C9A66B;--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;--glow:rgba(142,59,90,.10);--shc:rgba(43,35,38,.08);--shp:rgba(142,59,90,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'Noto Sans Georgian',sans-serif}
+body{margin:0;background:radial-gradient(ellipse 100% 110px at 50% 0,var(--glow),transparent) no-repeat,var(--bg);color:var(--tx);font:16px/1.6 'Noto Sans Georgian',sans-serif}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
 .hd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:8px}
 .lg{font:600 26px 'Noto Serif Georgian',serif;color:var(--tx);background:none;border:0;padding:0;cursor:pointer;min-height:44px}
@@ -43,7 +43,7 @@ h2{font-size:15px;font-weight:600;color:var(--mu);margin:0 0 10px}
 .g{display:flex;gap:10px;flex-wrap:wrap}
 .c{font:inherit;text-align:left;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;display:flex;flex-direction:column}
 .c small{color:var(--mu);font-size:13px}
-.c[aria-pressed=true]{border:2px solid var(--ac);background:var(--ti);padding:9px 15px}
+.c[aria-pressed=true]{border:2px solid var(--ac);background:var(--ti);padding:9px 15px;box-shadow:0 0 0 1px var(--gd)}
 .c:disabled{opacity:.5;cursor:not-allowed}
 .b{font:inherit;font-weight:500;background:var(--ac);color:var(--on);border:0;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer}
 .b.o{background:var(--cd);color:var(--tx);border:1px solid var(--mu)}
@@ -121,10 +121,11 @@ footer{font-size:13px}
 .dnw{position:absolute;left:48px;right:0;height:2px;background:var(--er);z-index:3;pointer-events:none}
 .th{display:flex;align-items:center;justify-content:center}
 
-.stp{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 12px;margin-bottom:12px}
+.stp{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 0 12px;margin-bottom:12px}
 .stb{display:flex;gap:6px}
 .stb i{flex:1;height:6px;border-radius:999px;background:var(--bd)}
 .stb i.stf{background:var(--ac)}
+.stb i.stf.cu{background:linear-gradient(90deg,var(--ac),var(--gd))}
 .stb i.stc{background:linear-gradient(90deg,var(--ac) 50%,var(--bd) 50%)}
 .stl{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mu)}
 .stl b{color:var(--tx);font-weight:600}
@@ -149,8 +150,8 @@ footer{font-size:13px}
 .ap{color:var(--gd)}
 .hd{border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,var(--gd) 20%,var(--gd) 80%,transparent) 1}
 footer.w{border-top:1px solid;border-image:linear-gradient(90deg,transparent,var(--gd) 20%,var(--gd) 80%,transparent) 1}
-h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;background:var(--gd);border-radius:2px}
-.done{max-width:720px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--okb);color:var(--ok);border-radius:20px;padding:28px 20px;margin-bottom:16px}
+h1::after{content:'';display:block;width:88px;height:10px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='10' viewBox='0 0 88 10'%3E%3Cpath d='M0 5H34M54 5H88' stroke='%23C9A66B' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M44 .5L48.5 5 44 9.5 39.5 5z' fill='%23C9A66B'/%3E%3C/svg%3E") no-repeat left center}
+.done{border:1px solid var(--gd);border:1px solid color-mix(in srgb,var(--gd) 60%,transparent);max-width:720px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--okb);color:var(--ok);border-radius:20px;padding:28px 20px;margin-bottom:16px}
 .done svg{width:72px;height:72px}
 .done b{font:600 22px/1.3 'Noto Serif Georgian',serif}
 .done span{color:var(--mu);font-size:15px}
@@ -166,6 +167,9 @@ h1::after{content:'';display:block;width:56px;height:2px;margin-top:14px;backgro
 }
 .wh{font:600 24px/1.3 'Noto Serif Georgian',serif;color:var(--tx);margin:0}
 .wz{gap:16px}
+.tgg{display:grid;gap:8px}
+.tgl{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:600;color:var(--mu)}
+.tgl svg{width:16px;height:16px;color:var(--gd)}
 .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 .dg .c{width:100%;align-items:center;text-align:center}
 .sm{margin:0;display:grid;gap:10px;max-width:560px}
@@ -239,7 +243,7 @@ html[data-vt=dark]::view-transition-new(root){z-index:1}
 html[data-vt=light]::view-transition-old(root){z-index:1}
 html[data-vt=light]::view-transition-new(root){z-index:2;clip-path:circle(0px at var(--vx,50%) var(--vy,0px))}
 html[data-vt=dark]::view-transition-old(root){clip-path:circle(var(--vr,150vmax) at var(--vx,50%) var(--vy,0px))}
-.inf{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}
+.inf{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
 .inf>*{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border:1px solid var(--bd);border-radius:999px;background:var(--cd);color:var(--mu);font-size:14px;line-height:1.3;text-decoration:none}
 .inf svg{width:16px;height:16px;color:var(--ac);flex:none}
 .inf a:hover{border-color:var(--ac);color:var(--tx)}
@@ -364,7 +368,7 @@ label{font-size:13px}
 .done b{font-size:20px}
 .ws b{font-size:15px}
 .ws{font-size:13px}
-.inf{gap:6px;margin:-4px 0 14px}
+.inf{gap:6px;margin:2px 0 14px}
 .inf>*{font-size:13px;padding:4px 12px 4px 8px}
 .stp{padding:6px 0 8px;margin-bottom:8px}
 .cn label{font-size:13px}
@@ -374,8 +378,8 @@ label{font-size:13px}
 .cr:hover{background:var(--ti)}
 .cr:focus-visible{outline-offset:-3px}
 /* service cards (.sg, .scd) and booking card (.card): all their styles live here */
-.card{background:var(--cd);border:1px solid var(--bd);display:flex;flex-direction:column;border-radius:16px;max-width:780px;padding:var(--sp-4);gap:var(--sp-4)}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.card{background:var(--cd);border:1px solid var(--bd);box-shadow:0 1px 2px var(--shc),0 14px 32px -16px var(--shc);display:flex;flex-direction:column;border-radius:16px;max-width:780px;padding:var(--sp-4);gap:var(--sp-4)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
 .sg .c{width:100%}
 .sg .scd{position:relative;transition:border-color .15s,background .15s,transform .15s;min-height:0;height:100%;padding:16px 16px 14px;gap:4px;border-radius:16px;align-items:stretch;text-align:left;display:flex;flex-direction:column}
 .sg .scd[aria-pressed=true]{padding:15px 15px 13px}
@@ -417,6 +421,10 @@ label{font-size:13px}
 .scd:active{transform:none}
 }
 .wzs .card{max-width:none}
+.scd{box-shadow:0 1px 2px var(--shc),0 6px 16px -8px var(--shc)}
+.sg .scd[aria-pressed=true]{box-shadow:0 0 0 1px var(--gd),0 10px 24px -10px var(--shp)}
+@media (hover:hover){.scd:hover{box-shadow:0 2px 4px var(--shc),0 12px 26px -10px var(--shp)}.sg .scd[aria-pressed=true]:hover{box-shadow:0 0 0 1px var(--gd),0 12px 28px -10px var(--shp)}}
+@media (max-width:640px){.sg{gap:12px}}
 </style>
 </head>
 <body>
@@ -486,6 +494,7 @@ const X=[
 ['შეიყვანეთ სწორი ნომერი, მაგალითად 5XX XX XX XX.','Please enter a valid number, e.g. 5XX XX XX XX.','Введите корректный номер, например 5XX XX XX XX.'],
 ['დავით თავხელიძის ქ. 1 თბილისი','1 Davit Tavkhelidze St., Tbilisi','ул. Давида Тавхелидзе, 1, Тбилиси'],['სამშაბათი–კვირა, 10:00–21:00','Tuesday–Sunday, 10:00–21:00','Вторник–воскресенье, 10:00–21:00'],
 ['უკან','Back','Назад'],['აირჩიეთ მომსახურება','Choose services','Выберите услуги'],['აირჩიეთ თარიღი','Choose a date','Выберите дату'],['აირჩიეთ დრო','Choose a time','Выберите время'],['შემდეგ','Next','Далее'],['სულ','Total','Итого'],['გელოდებით!','See you soon!','Ждём вас!'],['ჯავშნის ნაბიჯები','Booking steps','Шаги записи'],['მომსახურება','Service','Услуга'],['ოსტატი','Specialist','Мастер'],['თარიღი','Date','Дата'],['დრო','Time','Время'],['დადასტურება','Confirmation','Подтверждение'],['თემის შეცვლა','Switch theme','Сменить тему'],['წინ','Next','Вперёд'],['ფრჩხილების რაოდენობა','Number of nails','Количество ногтей'],['/ ფრჩხილი','/ nail','/ ноготь'],['ნაკლები','Fewer','Меньше'],['მეტი','More','Больше'],
+['დილა','Morning','Утро'],['შუადღე','Afternoon','День'],['საღამო','Evening','Вечер'],
 ['ჯავშნების ნახვა ნომრით','Show my bookings by number','Показать записи по номеру'],
 ['შეიყვანეთ ნომერი, რომლითაც დაჯავშნეთ. თუ ის Telegram-თან არის დაკავშირებული, კოდს იქ გამოგიგზავნით.','Enter the number you booked with. If it is connected to Telegram, we will send a code there.','Введите номер, с которого записывались. Если он подключён к Telegram, мы пришлём туда код.'],
 ['კოდის გაგზავნა','Send code','Отправить код'],
@@ -737,9 +746,11 @@ const scard=s=>{
  if(mq<2)return card;
  const n=qOf(S.nq,s[0]);
  return '<div class="scw">'+card+(on?'<div class="qt" role="group" aria-label="რაოდენობა"><span class="ql">რაოდენობა</span><div class="qc"><button class="qb" id="qm_'+E(s[0])+'" data-a="qm" data-v="'+E(s[0])+'" aria-label="ნაკლები"'+(n<=1?' disabled':'')+'>−</button><output aria-live="polite">'+n+'</output><button class="qb" id="qp_'+E(s[0])+'" data-a="qp" data-v="'+E(s[0])+'" aria-label="მეტი"'+(n>=mq?' disabled':'')+'>+</button></div></div>':'')+'</div>'};
+const TGR=[['დილა','<path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/>',0,720],['შუადღე','<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',720,1020],['საღამო','<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',1020,1440]];
+const tgs=ts=>TGR.map(g=>{const l=ts.filter(m=>m>=g[2]&&m<g[3]);return l.length?'<div class="tgg"><p class="tgl">'+ICO(g[1])+'<span>'+g[0]+'</span></p><div class="g tm">'+l.map(m=>chip('t',hm(m),hm(m),'',S.t===hm(m))).join('')+'</div></div>':''}).join('');
 let VK=null;
 const stp=()=>{const cur=S.st||1,pc=S.pc||1,N=['მომსახურება','თარიღი','დრო','დადასტურება'];S.pc=cur;
- return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span></div></div>'};
+ return '<div class="stp" role="progressbar" aria-label="ჯავშნის ნაბიჯები" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+cur+'"><div class="stb">'+N.map((_,i)=>'<i class="'+(i<cur?'stf'+(i>=pc?' nw':'')+(i===cur-1?' cu':''):'')+'"></i>').join('')+'</div><div class="stl"><span>ნაბიჯი '+cur+' / 4</span></div></div>'};
 const WT=['აირჩიეთ მომსახურება','აირჩიეთ თარიღი','აირჩიეთ დრო','დადასტურება'];
 let MV=0;
 async function stepTo(n,dir,via){if(MV)return;MV=1;const el=document.querySelector('.wz');
@@ -754,7 +765,7 @@ function wiz(){
  let b='';
  if(st===1)b='<p class="n" style="margin:0">შეგიძლიათ აირჩიოთ რამდენიმე.</p>'+(READY?'<div class="g sg">'+SV.filter(s=>s[3]).map(scard).join('')+'</div>':skG('sg',4,'skc'));
  else if(st===2)b=READY?'<div class="g dg">'+calDays().map(dayChip).join('')+'</div>':skG('dg',14,'skd');
- else if(st===3){const t=starts(S.d);b='<p class="n" style="margin:0">'+E(full(S.d))+'</p>'+(!READY?skG('tm',8,'skt'):t.length?'<div class="g tm">'+t.map(m=>chip('t',hm(m),hm(m),'',S.t===hm(m))).join('')+'</div>':'<p class="n" style="margin:0">ამ დღეს თავისუფალი დრო არ არის.</p>')+err()}
+ else if(st===3){const t=starts(S.d);b='<p class="n" style="margin:0">'+E(full(S.d))+'</p>'+(!READY?skG('tm',8,'skt'):t.length?tgs(t):'<p class="n" style="margin:0">ამ დღეს თავისუფალი დრო არ არის.</p>')+err()}
  else b='<dl class="sm"><div><dt>მომსახურება</dt><dd>'+E(names(S.sv,S.nq))+'</dd></div><div><dt>თარიღი</dt><dd>'+E(full(S.d))+'</dd></div><div><dt>დრო</dt><dd>'+E(span(S.t,need()))+'</dd></div><div><dt>ოსტატი</dt><dd>'+E(master())+'</dd></div><div><dt>სულ</dt><dd>'+sum(S.sv,2,S.nq)+' ₾</dd></div></dl><div class="cf" style="display:grid;gap:16px">'+fnm()+fph()+cons()+'</div>'+err();
  const tot=S.sv.length?'<span>სულ</span><b>'+sum(S.sv,2,S.nq)+' ₾ · '+dur(need())+' სთ</b>':'<span>აირჩიეთ მომსახურება</span>';
  const nx=st<4?'<button class="b" data-a="nx"'+(ok[st-1]?'':' disabled')+'><span>შემდეგ</span><span aria-hidden="true">→</span></button>':'<button class="b" data-a="book"'+(ok[2]?'':' disabled')+'>დაჯავშნა</button>';
