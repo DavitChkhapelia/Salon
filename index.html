@@ -25,9 +25,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--gd:#C9A66B;--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;--glow:rgba(142,59,90,.10);--shc:rgba(43,35,38,.08);--shp:rgba(142,59,90,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}
+:root{--gd:#C9A66B;--bg:#FBF7F4;--tx:#2B2326;--mu:#6B5A60;--bd:#E4D8D2;--cd:#fff;--ac:#8E3B5A;--on:#fff;--ti:#F6E8EE;--ok:#1F6B3A;--okb:#E3F3E8;--er:#B3261E;--glow:rgba(142,59,90,.10);--b1:rgba(224,138,170,.16);--b2:rgba(201,166,107,.18);--shc:rgba(43,35,38,.08);--shp:rgba(142,59,90,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--b1:rgba(224,138,170,.09);--b2:rgba(201,166,107,.06);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1618;--tx:#F3EAEC;--mu:#B9A8AE;--bd:#43353A;--cd:#261E21;--ac:#E08AAA;--on:#1C1618;--ti:#3A2530;--ok:#8FD4A5;--okb:#1F3326;--er:#FF8A80;--glow:rgba(224,138,170,.13);--b1:rgba(224,138,170,.09);--b2:rgba(201,166,107,.06);--shc:rgba(0,0,0,.4);--shp:rgba(224,138,170,.16);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse 100% 110px at 50% 0,var(--glow),transparent) no-repeat,var(--bg);color:var(--tx);font:16px/1.6 'Noto Sans Georgian',sans-serif}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -79,6 +79,12 @@ a.b{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 a.b:hover{color:var(--on)}
 .dn{display:none}
 @media (min-width:640px){.dn{display:inline}}
+/* page background: soft colour patches + fine paper grain, fixed behind everything */
+body::before,body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(ellipse 70% 45% at 100% 18%,var(--b1),transparent),radial-gradient(ellipse 70% 45% at 0% 100%,var(--b2),transparent)}
+body::after{opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::after{filter:invert(1);opacity:.35}}
+:root[data-theme="dark"] body::after{filter:invert(1);opacity:.35}
 /* компактная типографика */
 body{font-size:15px;line-height:1.55}
 .w{max-width:960px}
@@ -121,7 +127,8 @@ footer{font-size:13px}
 .dnw{position:absolute;left:48px;right:0;height:2px;background:var(--er);z-index:3;pointer-events:none}
 .th{display:flex;align-items:center;justify-content:center}
 
-.stp{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 0 12px;margin-bottom:12px}
+.stp{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 0 12px;margin-bottom:12px;transition:background-color .15s}
+.stp.stk{background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .stb{display:flex;gap:6px}
 .stb i{flex:1;height:6px;border-radius:999px;background:var(--bd)}
 .stb i.stf{background:var(--ac)}
@@ -177,7 +184,7 @@ h1::after{content:'';display:block;width:88px;height:10px;margin-top:12px;backgr
 .sm div:last-child{border-bottom:0;padding-bottom:0}
 .sm dt{color:var(--mu)}.sm dd{margin:0;text-align:right;font-weight:600}
 .wzs{padding-bottom:110px}
-.wb{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--bd);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.wb{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
 @media (max-width:640px){.wb{padding-left:16px;padding-right:16px}}
 .wb>div{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ws{display:flex;flex-direction:column;font-size:14px;color:var(--mu);line-height:1.3}.ws b{color:var(--tx);font-size:16px}
@@ -822,6 +829,8 @@ const HDI=()=>'<a class="l lb th hi" href="tel:+'+telD()+'" aria-label="და�
 function navB(){
  const ia=S.v==='adm',sp=ia&&SETT.includes(S.at);
  return (ia?'':'<a class="b hnt" href="tel:+'+telD()+'">დარეკვა<span class="dn">'+telP()+'</span></a><button class="l hnt" data-a="go" data-v="mine">ჩემი ჯავშნები</button>')+(ADM?'<button class="l" data-a="'+(sp?'at':'go')+'" data-v="'+(sp?'up':'adm')+'"'+(ia&&!sp?' aria-current="page"':'')+'>ადმინი</button>'+(ia?'<button class="l" data-a="at" data-v="sv"'+(sp?' aria-current="page"':'')+'>პარამეტრები</button>':'')+'<button class="l" data-a="aout">გასვლა</button>':'')}
+function stk(){const e=document.querySelector('.stp');if(e)e.classList.toggle('stk',scrollY>0&&e.getBoundingClientRect().top<=(parseFloat(getComputedStyle(e).top)||0)+1)}
+addEventListener('scroll',stk,{passive:true});
 function render(){
  sync();
  const o=document.getElementById('sc');if(o)S.sx=o.scrollLeft;
@@ -830,6 +839,7 @@ function render(){
  {const ap=document.getElementById('app'),vk=[S.v,S.at,!!S.rs,S.dd].join('|');ap.classList.toggle('vin',VK!==null&&vk!==VK);VK=vk}
  S.pk=null;S.dir=null;if(ANIM){const k=ANIM;ANIM=null;stagger(document.getElementById('app'),k)}
  const n=document.getElementById('sc');if(n)n.scrollLeft=S.sx||0;
+ stk();
  if(S.f){const el=document.getElementById(S.f);if(el){el.focus();if(S.f==='q')el.setSelectionRange(S.qp,S.qp)}S.f=null}
 }
 let ANIM=null,READY=false,DIP=null;
