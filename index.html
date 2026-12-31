@@ -131,8 +131,11 @@ footer{font-size:13px}
 .stp.stk{background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .stb{display:flex;gap:6px}
 .stb i{flex:1;height:6px;border-radius:999px;background:var(--bd)}
-.stb i.stf{background:var(--ac)}
-.stb i.stf.cu{background:linear-gradient(90deg,var(--ac),var(--gd))}
+.stb i.stf{background:linear-gradient(90deg,var(--ac),var(--gd));background-size:400% 100%}
+.stb i:nth-child(1).stf{background-position:0 0}
+.stb i:nth-child(2).stf{background-position:33.333% 0}
+.stb i:nth-child(3).stf{background-position:66.667% 0}
+.stb i:nth-child(4).stf{background-position:100% 0}
 .stb i.stc{background:linear-gradient(90deg,var(--ac) 50%,var(--bd) 50%)}
 .stl{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px;color:var(--mu)}
 .stl b{color:var(--tx);font-weight:600}
